@@ -3,6 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 export const collections = {
+	harnessDraft: defineCollection({
+		// Private copy is ignored by git and never loaded in production builds.
+		loader: process.env.HARNESS_DRAFT_PREVIEW === '1'
+			? glob({ base: './.drafts', pattern: '**/*.md' })
+			: async () => [],
+		schema: z.object({}),
+	}),
 	work: defineCollection({
 		// Load Markdown files in the src/content/work directory.
 		loader: glob({ base: './src/content/work', pattern: '**/*.md' }),

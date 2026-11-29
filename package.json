@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:public && astro build && node scripts/validate-resume.mjs && npm run build:csp && npm run check:deploy",
+    "build": "npm run check:public && astro build && node scripts/validate-resume.mjs && npm run build:csp && npm run check:deploy && node scripts/check-harness-drafts.mjs dist",
     "preview": "astro preview",
     "astro": "astro",
     "validate:resume": "node scripts/validate-resume.mjs",

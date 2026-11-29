@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const chapters = [
+ { id: 'overview', title: 'How the show is made', label: 'Overview', detail: 'The whole production, from character card to release.' },
+ { id: 'made-once', title: 'Made once', label: '01 · The cast', detail: 'Characters, voices, the look and sound of the show.' },
+ { id: 'machinery', title: 'The machinery', label: '02 · The machinery', detail: 'The graph, its checks and the records behind each run.' },
+ { id: 'every-episode', title: 'Every episode', label: '03 · The run', detail: 'Follow Sarah from her questions to the finished episode.' },
+ { id: 'diagram', title: 'Where an episode runs', label: '04 · The diagram', detail: 'The cloud route, external services and my decisions.' },
+];
+export async function getStaticPaths() {
+ if (process.env.HARNESS_DRAFT_PREVIEW !== '1') return [];
+ const entries = await getCollection('harnessDraft');
+ return entries.map(entry => ({
+  params: { page: entry.id === 'overview' ? undefined : entry.id },
+  props: { entry },
+ }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const index = chapters.findIndex(c => c.id === entry.id);
+const chapter = chapters[index];
+const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' : id + '/');
+---
+<BaseLayout title={chapter.title + ' · The Horse and the Harness · Draft'} description={chapter.detail} noindex draftPreview>
+ <main class="production wrapper">
+  <div class="draft-note"><span class="draft-dot"></span> Unpublished design preview <span>Illustrations shown as composition placeholders</span></div>
+  <header class="production-header">
+   <a class="back" href="/work/">Work / The Horse and the Harness</a>
+   <p class="eyebrow">A roundtable about AI · A production story</p>
+   <h1>{chapter.title}</h1>
+   <p class="dek">{chapter.detail}</p>
+   <nav class="chapters" aria-label="Production chapters">
+    {chapters.map(c => <a href={href(c.id)} aria-current={c.id === entry.id ? 'page' : undefined}>{c.label}</a>)}
+   </nav>
+  </header>
+  <div class="reading-layout">
+   <aside class="contents"><p class="eyebrow">On this page</p>
+    <nav aria-label="On this page">{headings.filter(h=>h.depth===2).map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav>
+    <div class="reading-key"><span>Illustrations explain the metaphor.</span><span>Exhibits show what actually happened.</span></div>
+   </aside>
+   <article class="story"><Content /></article>
+  </div>
+  <nav class="chapter-footer" aria-label="Continue reading">
+   {index > 0 ? <a href={href(chapters[index-1].id)}><small>Previous chapter</small>{chapters[index-1].title}</a> : <span />}
+   {index < chapters.length-1 && <a href={href(chapters[index+1].id)}><small>Continue the production</small>{chapters[index+1].title} →</a>}
+  </nav>
+ </main>
+</BaseLayout>
+<style is:global>
+.production { max-width: 78rem; padding-top: 1rem; padding-bottom: 4rem; }
+.draft-note { font-size: .75rem; display:flex; gap:.65rem; align-items:center; padding:.85rem 0; border-bottom:1px solid var(--gray-800); color:var(--gray-300); }
+.draft-note > span:last-child { margin-left:auto; text-align:right; }
+.draft-dot { width:6px; height:6px; background:var(--accent-regular); border-radius:50%; flex-shrink:0; }
+.production-header { padding-block:2.5rem 0; }
+.production .back { font-size:.8rem; color:var(--gray-400); text-decoration:none; }
+.production .eyebrow { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--link-color); }
+.production-header .eyebrow { margin:2rem 0 1rem; }
+.production-header h1 { max-width:18ch; font-size:clamp(2.3rem,5.5vw,4.6rem); line-height:1.05; letter-spacing:-.035em; }
+.production .dek { max-width:44ch; font-size:1.2rem; margin-top:1.35rem; }
+.chapters { display:flex; flex-wrap:wrap; gap:.5rem 1.7rem; border-block:1px solid var(--gray-800); padding:1.3rem 0; margin-top:2.5rem; }
+.chapters a { font-size:.8rem; text-decoration:none; padding:.3rem 0; color:var(--gray-400); }
+.chapters a[aria-current] { color:var(--link-color); border-bottom:2px solid currentColor; }
+.reading-layout { display:grid; grid-template-columns: 11rem minmax(0,1fr); gap:3rem; margin-top:3rem; }
+.contents { align-self:start; position:sticky; top:1rem; }
+.contents nav { display:flex; flex-direction:column; gap:.9rem; margin-top:1.3rem; }
+.contents a { font-size:.8rem; color:var(--gray-300); text-decoration:none; line-height:1.4; }
+.reading-key { border-top:1px solid var(--gray-800); margin-top:2rem; padding-top:1rem; display:grid; gap:.65rem; color:var(--gray-400); font-size:.72rem; }
+.story { min-width:0; max-width:65ch; font-size:1.06rem; line-height:1.8; }
+.story > h1:first-child { display:none; }
+.story > * + * { margin-top:1.25rem; }
+.story h2 { font-size:clamp(1.55rem,3vw,2.1rem); letter-spacing:-.02em; margin-top:3.5rem; scroll-margin-top:2rem; }
+.story h3 { font-size:1.25rem; margin-top:2rem; }
+.story p { overflow-wrap:break-word; }
+.story a { text-underline-offset:.2em; }
+.story ul,.story ol { padding-left:1.4rem; }
+.story li+li { margin-top:.6rem; }
+.story code { font-size:.8em; overflow-wrap:anywhere; }
+.story pre { overflow-x:auto; padding:1.25rem; border-radius:.5rem; border:1px solid var(--gray-800); font-size:.75rem; line-height:1.55; max-width:100%; }
+.story pre code { overflow-wrap:normal; }
+.story blockquote { border:1px solid var(--gray-800); border-left:3px solid var(--accent-regular); border-radius:0 .5rem .5rem 0; padding:1.3rem 1.5rem; background:var(--gray-999_40); font-size:.88rem; line-height:1.75; }
+.story blockquote > *+* { margin-top:1rem; }
+.story blockquote > p:first-child { color:var(--gray-100); font-size:.8rem; }
+.story blockquote pre { font-size:.68rem; }
+.scene { margin-block:2.5rem; border:1px solid var(--gray-800); border-radius:.6rem; overflow:hidden; background:var(--gray-999_40); }
+.scene-canvas { position:relative; aspect-ratio:3 / 2; background:linear-gradient(135deg,var(--gray-999),var(--gray-900)); display:grid; place-items:center; overflow:hidden; }
+.scene.wide .scene-canvas { aspect-ratio:16 / 9; }
+.scene svg { width:84%; height:84%; color:var(--accent-dark); opacity:.85; }
+.scene .scene-number { position:absolute; top:1rem; left:1.1rem; font-size:.66rem; text-transform:uppercase; letter-spacing:.1em; color:var(--link-color); }
+.scene .scene-status { position:absolute; bottom:1rem; right:1.1rem; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-400); }
+.scene figcaption { padding:1.1rem 1.3rem; border-top:1px solid var(--gray-800); font-size:.82rem; line-height:1.65; }
+.scene figcaption strong { display:block; font-family:var(--font-brand); color:var(--gray-100); margin-bottom:.25rem; font-size:.95rem; }
+.chapter-cards { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-block:2rem; }
+.chapter-cards a { display:flex; flex-direction:column; min-height:7rem; padding:1.2rem; border:1px solid var(--gray-800); border-radius:.5rem; text-decoration:none; font-family:var(--font-brand); font-size:1.05rem; }
+.chapter-cards small { font-family:var(--font-body); font-size:.7rem; color:var(--gray-400); margin-bottom:.4rem; }
+.chapter-footer { display:flex; justify-content:space-between; gap:2rem; border-top:1px solid var(--gray-800); padding-top:2rem; margin-top:4rem; }
+.chapter-footer a { text-decoration:none; font-family:var(--font-brand); }
+.chapter-footer small { display:block; color:var(--gray-400); font: .7rem var(--font-body); margin-bottom:.5rem; }
+.production a:focus-visible { outline:2px solid var(--link-color); outline-offset:4px; }
+@media(max-width:799px) {
+ .production { padding-inline:1.25rem; }
+ .reading-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; margin-top:1.5rem; }
+ .contents { position:static; border-bottom:1px solid var(--gray-800); padding-bottom:1.25rem; }
+ .contents nav { flex-direction:row; flex-wrap:wrap; gap:.65rem 1.1rem; margin-top:.7rem; }
+ .reading-key { display:none; }
+ .story { max-width:100%; font-size:1rem; line-height:1.75; }
+ .draft-note > span:last-child { display:none; }
+ .production-header { padding-top:1.5rem; }
+ .chapters { gap:.4rem 1rem; padding-block:1rem; margin-top:2rem; }
+ .scene figcaption { padding:1rem; }
+ .scene .scene-number { top:.6rem; left:.7rem; font-size:.55rem; }
+ .scene .scene-status { bottom:.6rem; right:.7rem; font-size:.5rem; }
+ .story blockquote { padding:1rem; }
+ .chapter-cards { grid-template-columns:1fr; }
+}
+</style>

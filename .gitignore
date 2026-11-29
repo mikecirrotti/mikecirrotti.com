@@ -33,3 +33,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private editorial drafts; loaded only for explicit preview builds
+.drafts/
+dist-draft/
+/.responsive-audit-final/

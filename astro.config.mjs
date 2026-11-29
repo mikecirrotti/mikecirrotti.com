@@ -29,7 +29,7 @@ export default defineConfig({
 	compressHTML: true,
 	integrations: [
 		sitemap({
-			filter: (page) => !/^\/404(?:\.html)?\/?$/.test(new URL(page).pathname) && !excludedPaths.some((path) => page.endsWith(path)),
+			filter: (page) => !new URL(page).pathname.startsWith('/work/the-horse-and-the-harness/') && !/^\/404(?:\.html)?\/?$/.test(new URL(page).pathname) && !excludedPaths.some((path) => page.endsWith(path)),
 		}),
 	],
 });

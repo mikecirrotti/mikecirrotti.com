@@ -7,6 +7,7 @@ interface Props {
 	description?: string | undefined;
 	image?: string | undefined;
 	noindex?: boolean;
+	draftPreview?: boolean;
 }
 
 const {
@@ -14,6 +15,7 @@ const {
 	description = identity.oneLine,
 	image,
 	noindex = false,
+	draftPreview = false,
 } = Astro.props;
 
 // Absolute URLs, so links and share previews point at the canonical origin set in
@@ -31,7 +33,7 @@ const ogImage = new URL(image ?? '/og-default.png', Astro.site);
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
 
-<link rel="canonical" href={canonical} />
+{!draftPreview && <link rel="canonical" href={canonical} />}
 <link rel="icon" href="/mc-favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
 <link rel="icon" href="/mc-favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="/mc-icon-192.png" type="image/png" sizes="192x192" />
@@ -39,7 +41,7 @@ const ogImage = new URL(image ?? '/og-default.png', Astro.site);
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mike Cirrotti" />
-<meta property="og:url" content={canonical} />
+{!draftPreview && <meta property="og:url" content={canonical} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
