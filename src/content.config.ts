@@ -1,12 +1,13 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { harnessPreviewEnabled, harnessPreviewSource } from './lib/harness-preview.mjs';
 
 export const collections = {
 	harnessDraft: defineCollection({
-		// Private copy is ignored by git and never loaded in production builds.
-		loader: process.env.HARNESS_DRAFT_PREVIEW === '1'
-			? glob({ base: './.drafts', pattern: '**/*.md' })
+		// Public review snapshots load only on the selected preview branch.
+		loader: harnessPreviewEnabled()
+			? glob({ base: harnessPreviewSource(), pattern: '**/*.md' })
 			: async () => [],
 		schema: z.object({}),
 	}),

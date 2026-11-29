@@ -1,8 +1,9 @@
 // Guard unpublished routes and metadata in the actual emitted build.
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
+import { harnessPreviewEnabled } from '../src/lib/harness-preview.mjs';
 const root=process.argv[2] ?? 'dist';
-const preview=process.env.HARNESS_DRAFT_PREVIEW === '1';
+const preview=harnessPreviewEnabled();
 const prefix='work/the-horse-and-the-harness';
 const exists=async path=>{try{await access(path);return true;}catch{return false;}};
 const routes=['','made-once','machinery','every-episode','diagram'];

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { harnessPreviewEnabled } from '../../../lib/harness-preview.mjs';
 
 const chapters = [
  { id: 'overview', title: 'How the show is made', label: 'Overview', detail: 'The whole production, from character card to release.' },
@@ -10,7 +11,7 @@ const chapters = [
  { id: 'diagram', title: 'Where an episode runs', label: '04 · The diagram', detail: 'The cloud route, external services and my decisions.' },
 ];
 export async function getStaticPaths() {
- if (process.env.HARNESS_DRAFT_PREVIEW !== '1') return [];
+ if (!harnessPreviewEnabled()) return [];
  const entries = await getCollection('harnessDraft');
  return entries.map(entry => ({
   params: { page: entry.id === 'overview' ? undefined : entry.id },
