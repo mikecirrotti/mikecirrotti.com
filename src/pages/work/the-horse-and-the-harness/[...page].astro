@@ -68,7 +68,7 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .contents nav { display:flex; flex-direction:column; gap:.9rem; margin-top:1.3rem; }
 .contents a { font-size:.8rem; color:var(--gray-300); text-decoration:none; line-height:1.4; }
 .reading-key { border-top:1px solid var(--gray-800); margin-top:2rem; padding-top:1rem; display:grid; gap:.65rem; color:var(--gray-400); font-size:.72rem; }
-.story { min-width:0; max-width:65ch; font-size:1.06rem; line-height:1.8; }
+.story { min-width:0; max-width:65ch; font-size:1.06rem; line-height:1.8; container-type:inline-size; }
 .story > h1:first-child { display:none; }
 .story > * + * { margin-top:1.25rem; }
 .story h2 { font-size:clamp(1.55rem,3vw,2.1rem); letter-spacing:-.02em; margin-top:3.5rem; scroll-margin-top:2rem; }
@@ -92,6 +92,25 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .scene .scene-status { position:absolute; bottom:1rem; right:1.1rem; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray-400); }
 .scene figcaption { padding:1.1rem 1.3rem; border-top:1px solid var(--gray-800); font-size:.82rem; line-height:1.65; }
 .scene figcaption strong { display:block; font-family:var(--font-brand); color:var(--gray-100); margin-bottom:.25rem; font-size:.95rem; }
+.process-diagram { margin-block:3rem; padding-block:1.5rem; border-block:1px solid var(--gray-800); }
+.process-diagram figcaption { margin-bottom:1.4rem; }
+.process-diagram figcaption strong { display:block; font:500 1.15rem var(--font-brand); color:var(--gray-100); margin-top:.4rem; }
+.diagram-label { font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--link-color); }
+.process-diagram svg { width:100%; height:auto; display:block; overflow:visible; }
+.process-diagram .diagram-mobile { display:none; }
+.process-node rect { fill:var(--gray-999); stroke:var(--gray-700); }
+.process-diagram text { fill:var(--gray-100); font-family:var(--font-body); }
+.process-diagram .process-kind { font-size:12px; letter-spacing:.025em; fill:var(--link-color); }
+.process-diagram .process-title { font-size:14px; font-weight:700; }
+.process-diagram .process-detail { font-size:12px; }
+.process-diagram .process-decision { font-size:12px; }
+.process-diagram .process-note { font-size:12px; }
+.process-arrow { fill:none; stroke:var(--gray-400); stroke-width:1.4; }
+.process-diagram .arrow-tip { fill:var(--gray-400); }
+.process-diagram .return-arrow { stroke-dasharray:4 4; }
+.process-diagram .decision-mark { fill:var(--accent-dark); }
+.process-diagram .diagram-caption { font-size:.85rem; margin-top:1.25rem; line-height:1.65; }
+.process-diagram .diagram-source { font-size:.72rem; color:var(--gray-400); margin-top:.7rem; line-height:1.6; }
 .chapter-cards { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-block:2rem; }
 .chapter-cards a { display:flex; flex-direction:column; min-height:7rem; padding:1.2rem; border:1px solid var(--gray-800); border-radius:.5rem; text-decoration:none; font-family:var(--font-brand); font-size:1.05rem; }
 .chapter-cards small { font-family:var(--font-body); font-size:.7rem; color:var(--gray-400); margin-bottom:.4rem; }
@@ -114,5 +133,14 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
  .scene .scene-status { bottom:.6rem; right:.7rem; font-size:.5rem; }
  .story blockquote { padding:1rem; }
  .chapter-cards { grid-template-columns:1fr; }
+ .process-diagram .diagram-wide { display:none; }
+ .process-diagram .diagram-mobile { display:block; max-width:340px; margin-inline:auto; }
+ .process-diagram .process-kind { font-size:12px; }
+ .process-diagram .process-detail { font-size:12px; }
+ .process-diagram .process-decision { font-size:12px; }
+}
+@container (max-width:610px) {
+ .process-diagram .diagram-wide { display:none; }
+ .process-diagram .diagram-mobile { display:block; max-width:340px; margin-inline:auto; }
 }
 </style>

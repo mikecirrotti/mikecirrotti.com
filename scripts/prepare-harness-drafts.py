@@ -1,6 +1,7 @@
 """Prepare ignored preview content from the private wiki exports. No network calls."""
 from pathlib import Path
 import argparse,re,html
+from harness_diagrams import diagram
 parser=argparse.ArgumentParser()
 parser.add_argument('exports',type=Path)
 args=parser.parse_args()
@@ -56,6 +57,14 @@ for slug,name,first,placements in files:
   for i,(path,title) in enumerate([('made-once','Made once'),('machinery','The machinery'),('every-episode','Every episode'),('diagram','Where it runs')],1):
    cards+=f'<a href="/work/the-horse-and-the-harness/{path}/"><small>Chapter {i:02}</small>{title} →</a>'
   s=s.replace('## One episode, start to finish',cards+'</div>\n\n## One episode, start to finish',1)
+  s=s.replace('## One episode, start to finish',diagram('episode-overview')+'\n\n## One episode, start to finish',1)
+ if slug=='made-once':
+  s=s.replace('### The cards',diagram('casting-context')+'\n\n### The cards',1)
+ if slug=='every-episode':
+  # Replace only the memory ASCII flow; preserve every quoted evidence exhibit.
+  s,count=re.subn(r'```\n\s*┌.*?```',lambda _: diagram('memory-loop'),s,count=1,flags=re.S)
+  if count != 1:
+   raise ValueError('Expected the memory ASCII flow in every-episode')
  # Exhibit labels remain visible; long quoted artifacts become readable body text in the layout.
  (dest/(slug+'.md')).write_text(s+'\n')
 print('Prepared five private draft pages in .drafts/.')

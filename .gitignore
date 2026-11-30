@@ -38,3 +38,6 @@ pnpm-debug.log*
 .drafts/
 dist-draft/
 /.responsive-audit-final/
+
+# Python preview preparation cache
+__pycache__/

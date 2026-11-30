@@ -46,3 +46,17 @@ frames, so the preview uses timed video links rather than embedded players.
 
 To publish on the main domain later, replace the draft-only loading path deliberately and review
 navigation, indexing, metadata and media. The unlisted preview is not production approval.
+
+## Cast-Led Pipeline excerpts
+
+Three responsive SVG diagrams now adapt figures 1, 2 and 4 from the show's Cast-Led Episode
+Pipeline: a simplified S1 E4 overview, Sarah's casting/context inputs, and the memory loop.
+The memory diagram replaces the wide ASCII flow; the page hierarchy and directory trees remain.
+Each diagram labels its source and separates the implementation explanation from the actual
+evidence exhibits. The preparation script imports scripts/harness_diagrams.py so regeneration
+keeps the diagrams in place. All quoted exhibits were verified unchanged.
+
+Thirteen tests, the preview and production builds, and 30 diagram/theme/width checks pass.
+The diagram checks cover 320, 390, 768, 800 and 1440 pixels in both themes, including effective
+label size and label bounds. Desktop overview, phone casting and dark phone memory renders
+were visually inspected. No image-generation calls were made.
