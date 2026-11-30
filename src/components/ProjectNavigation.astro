@@ -1,0 +1,19 @@
+---
+interface Props {
+ items: { href: string; label: string }[];
+ current: string;
+}
+const { items, current } = Astro.props;
+---
+<nav class="project-navigation" aria-label="Project pages">
+ <ul>{items.map(item => <li><a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+</nav>
+<style>
+ /* The main site's Nav uses the same rounded links, hover surface and selected fill. */
+ .project-navigation { margin-top:2.5rem; padding-block:1rem; border-block:1px solid var(--gray-800); }
+ ul { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; list-style:none; padding:0; margin:0; }
+ a { display:inline-flex; align-items:center; min-height:44px; padding:.5rem 1rem; border-radius:999rem; font-size:var(--text-md); line-height:1.2; color:var(--gray-300); text-decoration:none; transition:color var(--theme-transition),background-color var(--theme-transition); }
+ a:hover,a:focus { color:var(--gray-100); background-color:var(--accent-subtle-overlay); }
+ a[aria-current="page"] { color:var(--accent-text-over); background-color:var(--accent-regular); }
+ a:focus-visible { outline:2px solid var(--link-color); outline-offset:3px; }
+</style>

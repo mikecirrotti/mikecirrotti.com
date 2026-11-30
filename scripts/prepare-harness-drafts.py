@@ -53,10 +53,10 @@ for slug,name,first,placements in files:
    s=s.replace(anchor,figure(key)+'\n\n'+anchor,1)
   else:s=s.replace(anchor,figure(key)+'\n\n'+anchor,1)
  if slug=='overview':
-  cards='<div class="chapter-cards">'
-  for i,(path,title) in enumerate([('made-once','Made once'),('machinery','The machinery'),('every-episode','Every episode'),('diagram','Where it runs')],1):
-   cards+=f'<a href="/work/the-horse-and-the-harness/{path}/"><small>Chapter {i:02}</small>{title} →</a>'
-  s=s.replace('## One episode, start to finish',cards+'</div>\n\n## One episode, start to finish',1)
+  cards='<nav class="project-index" aria-label="Explore this project">'
+  for i,(path,title) in enumerate([('made-once','Podcast cast, voices and visual identity'),('machinery','Building a podcast production pipeline'),('every-episode','Producing an AI roundtable episode'),('diagram','The podcast’s cloud production workflow')],1):
+   cards+=f'<a href="/work/the-horse-and-the-harness/{path}/">{title} →</a>'
+  s=s.replace('## One episode, start to finish',cards+'</nav>\n\n## One episode, start to finish',1)
   s=s.replace('## One episode, start to finish',diagram('episode-overview')+'\n\n## One episode, start to finish',1)
  if slug=='made-once':
   s=s.replace('### The cards',diagram('casting-context')+'\n\n### The cards',1)

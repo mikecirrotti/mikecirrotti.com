@@ -60,3 +60,19 @@ Thirteen tests, the preview and production builds, and 30 diagram/theme/width ch
 The diagram checks cover 320, 390, 768, 800 and 1440 pixels in both themes, including effective
 label size and label bounds. Desktop overview, phone casting and dark phone memory renders
 were visually inspected. No image-generation calls were made.
+
+## Alignment with the existing project pages
+
+The draft route reuses the site's `Hero`, `Pill`, `Icon`, `CallToAction` and `ContactCTA`
+components inside the existing `BaseLayout`, including its main navigation and footer.
+Titles and descriptions explain the podcast and production work without assuming prior familiarity.
+The overview retains the project name as its title, following the other Work pages.
+
+A reusable `ProjectNavigation` component adapts the main navigation's rounded links and
+selected/hover treatments for the five related pages. Children link back to the parent overview;
+the overview links to Work. Previous/next links preserve reading order, with the shared Continue
+button and a separate descriptive next-page title so the button fits small screens.
+
+All five pages passed 40 layout/theme checks at 320, 390, 768 and 1440 pixels. Shared Hero
+typography was compared with the existing Engram Wiki page, and chapter/Continue links were
+exercised. Phone and desktop renders were inspected. Image generation remains deferred.

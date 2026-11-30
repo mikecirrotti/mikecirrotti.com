@@ -1,14 +1,20 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import Pill from '../../../components/Pill.astro';
+import CallToAction from '../../../components/CallToAction.astro';
+import ContactCTA from '../../../components/ContactCTA.astro';
+import Icon from '../../../components/Icon.astro';
+import ProjectNavigation from '../../../components/ProjectNavigation.astro';
 import { harnessPreviewEnabled } from '../../../lib/harness-preview.mjs';
 
 const chapters = [
- { id: 'overview', title: 'How the show is made', label: 'Overview', detail: 'The whole production, from character card to release.' },
- { id: 'made-once', title: 'Made once', label: '01 · The cast', detail: 'Characters, voices, the look and sound of the show.' },
- { id: 'machinery', title: 'The machinery', label: '02 · The machinery', detail: 'The graph, its checks and the records behind each run.' },
- { id: 'every-episode', title: 'Every episode', label: '03 · The run', detail: 'Follow Sarah from her questions to the finished episode.' },
- { id: 'diagram', title: 'Where an episode runs', label: '04 · The diagram', detail: 'The cloud route, external services and my decisions.' },
+ { id: 'overview', title: 'The Horse and the Harness', label: 'Overview', detail: 'A roundtable podcast about AI, with fictional panelists and synthetic voices, produced through a pipeline I built with coding agents.' },
+ { id: 'made-once', title: 'Podcast cast, voices and visual identity', label: 'Cast & design', detail: 'How I developed the characters and created the voices, artwork and sound for The Horse and the Harness.' },
+ { id: 'machinery', title: 'Building a podcast production pipeline', label: 'Production pipeline', detail: 'The workflow, checks and approval points behind The Horse and the Harness, an AI roundtable podcast.' },
+ { id: 'every-episode', title: 'Producing an AI roundtable episode', label: 'Episode production', detail: 'Follow Sarah, one of the fictional panelists in The Horse and the Harness, from research questions to the released episode.' },
+ { id: 'diagram', title: 'The podcast’s cloud production workflow', label: 'Cloud workflow', detail: 'Where the code runs, which services it calls and what I review before releasing an episode of The Horse and the Harness.' },
 ];
 export async function getStaticPaths() {
  if (!harnessPreviewEnabled()) return [];
@@ -24,17 +30,18 @@ const index = chapters.findIndex(c => c.id === entry.id);
 const chapter = chapters[index];
 const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' : id + '/');
 ---
-<BaseLayout title={chapter.title + ' · The Horse and the Harness · Draft'} description={chapter.detail} noindex draftPreview>
+<BaseLayout title={chapter.title + (index === 0 ? '' : ' · The Horse and the Harness') + ' · Draft'} description={chapter.detail} noindex draftPreview>
  <main class="production wrapper">
   <div class="draft-note"><span class="draft-dot"></span> Unpublished design preview <span>Illustrations shown as composition placeholders</span></div>
   <header class="production-header">
-   <a class="back" href="/work/">Work / The Horse and the Harness</a>
-   <p class="eyebrow">A roundtable about AI · A production story</p>
-   <h1>{chapter.title}</h1>
-   <p class="dek">{chapter.detail}</p>
-   <nav class="chapters" aria-label="Production chapters">
-    {chapters.map(c => <a href={href(c.id)} aria-current={c.id === entry.id ? 'page' : undefined}>{c.label}</a>)}
-   </nav>
+   <a class="back" href={index === 0 ? '/work/' : href('overview')}><Icon icon="arrow-left" /> {index === 0 ? 'Work' : 'The Horse and the Harness'}</a>
+   <Hero title={chapter.title} align="start">
+    <div class="project-details">
+     <div class="project-tags"><Pill>AI</Pill><Pill>Audio</Pill><Pill>Agent workflows</Pill></div>
+     <p class="project-description">{chapter.detail}</p>
+    </div>
+   </Hero>
+   <ProjectNavigation items={chapters.map(c => ({ href: href(c.id), label: c.label }))} current={href(entry.id)} />
   </header>
   <div class="reading-layout">
    <aside class="contents"><p class="eyebrow">On this page</p>
@@ -44,10 +51,14 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
    <article class="story"><Content /></article>
   </div>
   <nav class="chapter-footer" aria-label="Continue reading">
-   {index > 0 ? <a href={href(chapters[index-1].id)}><small>Previous chapter</small>{chapters[index-1].title}</a> : <span />}
-   {index < chapters.length-1 && <a href={href(chapters[index+1].id)}><small>Continue the production</small>{chapters[index+1].title} →</a>}
+   {index > 0 ? <a class="previous-page" href={href(chapters[index-1].id)}><Icon icon="arrow-left" /> Previous page</a> : <span />}
+   {index < chapters.length-1 && <div class="next-page">
+    <p>{chapters[index+1].title}</p>
+    <CallToAction href={href(chapters[index+1].id)}>Continue <Icon icon="arrow-right" size="1.2em" /></CallToAction>
+   </div>}
   </nav>
  </main>
+ <ContactCTA />
 </BaseLayout>
 <style is:global>
 .production { max-width: 78rem; padding-top: 1rem; padding-bottom: 4rem; }
@@ -55,14 +66,16 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .draft-note > span:last-child { margin-left:auto; text-align:right; }
 .draft-dot { width:6px; height:6px; background:var(--accent-regular); border-radius:50%; flex-shrink:0; }
 .production-header { padding-block:2.5rem 0; }
-.production .back { font-size:.8rem; color:var(--gray-400); text-decoration:none; }
+.production .back { display:flex; align-items:center; gap:.5rem; width:fit-content; font-size:var(--text-md); color:var(--link-color); text-decoration:none; margin-bottom:2rem; }
+.production .back:hover { text-decoration:underline; text-underline-offset:.25em; }
 .production .eyebrow { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--link-color); }
-.production-header .eyebrow { margin:2rem 0 1rem; }
-.production-header h1 { max-width:18ch; font-size:clamp(2.3rem,5.5vw,4.6rem); line-height:1.05; letter-spacing:-.035em; }
-.production .dek { max-width:44ch; font-size:1.2rem; margin-top:1.35rem; }
-.chapters { display:flex; flex-wrap:wrap; gap:.5rem 1.7rem; border-block:1px solid var(--gray-800); padding:1.3rem 0; margin-top:2.5rem; }
-.chapters a { font-size:.8rem; text-decoration:none; padding:.3rem 0; color:var(--gray-400); }
-.chapters a[aria-current] { color:var(--link-color); border-bottom:2px solid currentColor; }
+.project-details { display:flex; flex-direction:column; align-items:center; gap:1.5rem; margin-top:1rem; }
+.project-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.project-description { font-size:var(--text-lg); max-width:54ch; }
+@media(min-width:50em) {
+ .project-details { flex-direction:row; justify-content:space-between; align-items:flex-start; gap:2.5rem; }
+ .project-tags { justify-content:flex-start; }
+}
 .reading-layout { display:grid; grid-template-columns: 11rem minmax(0,1fr); gap:3rem; margin-top:3rem; }
 .contents { align-self:start; position:sticky; top:1rem; }
 .contents nav { display:flex; flex-direction:column; gap:.9rem; margin-top:1.3rem; }
@@ -111,12 +124,13 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .process-diagram .decision-mark { fill:var(--accent-dark); }
 .process-diagram .diagram-caption { font-size:.85rem; margin-top:1.25rem; line-height:1.65; }
 .process-diagram .diagram-source { font-size:.72rem; color:var(--gray-400); margin-top:.7rem; line-height:1.6; }
-.chapter-cards { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-block:2rem; }
-.chapter-cards a { display:flex; flex-direction:column; min-height:7rem; padding:1.2rem; border:1px solid var(--gray-800); border-radius:.5rem; text-decoration:none; font-family:var(--font-brand); font-size:1.05rem; }
-.chapter-cards small { font-family:var(--font-body); font-size:.7rem; color:var(--gray-400); margin-bottom:.4rem; }
-.chapter-footer { display:flex; justify-content:space-between; gap:2rem; border-top:1px solid var(--gray-800); padding-top:2rem; margin-top:4rem; }
-.chapter-footer a { text-decoration:none; font-family:var(--font-brand); }
-.chapter-footer small { display:block; color:var(--gray-400); font: .7rem var(--font-body); margin-bottom:.5rem; }
+.project-index { display:grid; gap:.75rem; margin-block:2rem; }
+.project-index a { width:fit-content; text-underline-offset:.25em; font-size:var(--text-md); }
+.chapter-footer { display:flex; justify-content:space-between; align-items:center; gap:2rem; border-top:1px solid var(--gray-800); padding-top:2rem; margin-top:4rem; }
+.previous-page { display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+.previous-page:hover { text-decoration:underline; text-underline-offset:.25em; }
+.next-page { display:grid; justify-items:end; gap:1rem; }
+.next-page p { max-width:32ch; text-align:right; font-size:var(--text-sm); }
 .production a:focus-visible { outline:2px solid var(--link-color); outline-offset:4px; }
 @media(max-width:799px) {
  .production { padding-inline:1.25rem; }
@@ -127,12 +141,13 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
  .story { max-width:100%; font-size:1rem; line-height:1.75; }
  .draft-note > span:last-child { display:none; }
  .production-header { padding-top:1.5rem; }
- .chapters { gap:.4rem 1rem; padding-block:1rem; margin-top:2rem; }
  .scene figcaption { padding:1rem; }
  .scene .scene-number { top:.6rem; left:.7rem; font-size:.55rem; }
  .scene .scene-status { bottom:.6rem; right:.7rem; font-size:.5rem; }
  .story blockquote { padding:1rem; }
- .chapter-cards { grid-template-columns:1fr; }
+ .chapter-footer { flex-direction:column; align-items:flex-start; }
+ .next-page { justify-items:start; }
+ .next-page p { text-align:left; }
  .process-diagram .diagram-wide { display:none; }
  .process-diagram .diagram-mobile { display:block; max-width:340px; margin-inline:auto; }
  .process-diagram .process-kind { font-size:12px; }
