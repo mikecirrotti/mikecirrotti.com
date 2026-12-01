@@ -1,6 +1,7 @@
 # Horse and Harness draft preview
 
-The five draft pages use the real site shell, chapter navigation and theater-image placeholders.
+The six draft pages use the real site shell, shared chapter navigation, theater illustrations,
+original project assets and voice auditions.
 Their text is published as review snapshots in `preview-content/harness/`, with the owner's
 approval for an unlisted Cloudflare preview. Both these source files and the preview URL are
 publicly accessible. Unlisted does not mean authenticated.
@@ -12,7 +13,7 @@ The build uses Cloudflare's `CF_PAGES` and `CF_PAGES_BRANCH` environment variabl
 Cloudflare builds on `main` or any other branch exclude the drafts, even if a local preview flag
 was accidentally left set. Keep this branch separate from production.
 
-Overview: `/work/the-horse-and-the-harness/`. Chapter navigation links all five pages.
+Overview: `/work/the-horse-and-the-harness/`. Chapter navigation links all six pages, with Introduction first among the children.
 
 The drafts are excluded from the homepage, Work index, llms.txt, résumé and sitemap. They have
 noindex metadata and omit canonical/og:url claims. The build guard checks the emitted pages and
@@ -20,7 +21,9 @@ indexes rather than relying on the collection configuration alone.
 
 ## Local preparation
 
-Requires Node 24 and a local copy of the private wiki exports.
+Requires Node 24 and a local copy of the private wiki exports. The introduction source is
+`2026-12-01-harness-build-introduction-draft.md`, exported from the approved private-wiki
+`projects/harness-website-introduction-draft.md` page.
 
 1. `python scripts/prepare-harness-drafts.py /path/to/private-wiki/exports`
 2. `HARNESS_DRAFT_PREVIEW=1 npm run build`
@@ -28,8 +31,8 @@ Requires Node 24 and a local copy of the private wiki exports.
 Local builds read ignored `.drafts/`. Hosted preview builds read only the reviewed snapshots.
 Updating the local source does not silently update the public snapshots: review them before copying.
 
-The SVG frames are illustration placeholders. Image generation follows the layout review and the
-wiki's versioned prompt plan. No image-generation calls are needed to reproduce this preview.
+The scene manifest selects reviewed local image assets. Image generation follows the wiki’s
+versioned prompt plan; no image-generation calls are needed to reproduce this preview.
 
 ## Validation
 
@@ -39,7 +42,7 @@ wiki's versioned prompt plan. No image-generation calls are needed to reproduce 
 - `CF_PAGES=1 CF_PAGES_BRANCH=main HARNESS_DRAFT_PREVIEW=1 npm run build`
 
 The last command verifies that production still excludes drafts when the local flag is set.
-Run the responsive-audit skill on all five routes in both themes.
+Check all six routes at phone and desktop widths in both themes.
 
 A local server does not apply Cloudflare's response headers. The existing content policy blocks
 frames, so the preview uses timed video links rather than embedded players.
@@ -204,3 +207,22 @@ Thirteen tests and preview/production builds pass. Twenty page/theme/viewport ch
 five widths and both themes. No overflow, failed media, eager audio requests or page errors.
 Phone audio controls and corrected paused clipboard were visually inspected. Production still
 excludes all unpublished routes.
+
+## Introduction and personal commentary — December 1
+
+The new Introduction child is titled Why I built an AI roundtable. It opens with the approved
+143-word summary, including the corrected account of character design, memory, research and
+production rules shaping model responses. What building it meant to me is moved from Overview
+verbatim, followed by the approved invitation to explore and start a project of your own.
+The production lessons paragraph remains on Overview, now referring to production pages.
+
+Shared project navigation, overview chapter links, hierarchy and previous/next controls include
+all six pages. Reading order begins Overview → Introduction → Cast & design. The introduction
+source is preserved as an approved private-wiki draft and a reviewed public snapshot. The
+production build guard now explicitly checks the introduction route too.
+
+Thirteen tests, preview and production builds pass. Sixty route/theme/viewport checks cover
+320, 390, 768, 1024 and 1440 pixels in both themes, including all 360 project-navigation links,
+current-page state, noindex, previous/next targets and no page overflow. Markdown comparison
+verifies the commentary byte-for-byte; rendered comparison allows the site’s existing smart
+punctuation. Phone and desktop introduction renders were visually inspected.

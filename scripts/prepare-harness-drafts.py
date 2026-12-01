@@ -62,6 +62,7 @@ def sarah_assets():
  return '<figure class="scene artifact-comparison" data-exhibit="sarah-headshots"><div class="artifact-grid">'+cards+'</div><figcaption><strong>From character sheet to show headshot</strong>The supplied sheet stays unchanged. The crown repair is a generated reconstruction; the selected circle retains it and adds the show’s AI badge. <span class="illustration-label">Actual project assets, shown as web-sized copies.</span></figcaption></figure>'
 files=[
 ('overview','2026-11-27-harness-build-overview-draft.md','episode-booking'),
+('introduction','2026-12-01-harness-build-introduction-draft.md',None),
 ('made-once','2026-11-27-harness-build-made-once-draft.md',None),
 ('machinery','2026-11-27-harness-build-built-once-draft.md','technical-rehearsal'),
 ('every-episode','2026-11-27-harness-build-every-episode-draft.md',None),
@@ -95,8 +96,15 @@ for slug,name,first in files:
   s=after_opening_paragraph(s,'## Season memory','memory-archive')
   s=after_opening_paragraph(s,'## Publishing','performance-release')
  if slug=='overview':
+  before,separator,after=s.partition('## What building it meant to me\n\n')
+  if not separator: raise ValueError('Expected personal commentary in overview source')
+  reflection,separator,tail=after.partition('\n\nEach page ends')
+  if not separator: raise ValueError('Expected closing overview paragraph after commentary')
+  s=before.rstrip()+'\n\nEach production page ends'+tail
+  s=s.replace('The pages below come in three groups.', 'Start with the introduction for a short summary and why I built the show. The production pages then come in three groups.',1)
+  s=s.replace('├── Made once (pre-production)','├── Introduction ............ the project and why I built it\n├── Made once (pre-production)',1)
   cards='<nav class="project-index" aria-label="Explore this project">'
-  for i,(path,title) in enumerate([('made-once','Podcast cast, voices and visual identity'),('machinery','Building a podcast production pipeline'),('every-episode','Producing an AI roundtable episode'),('diagram','The podcast’s cloud production workflow')],1):
+  for i,(path,title) in enumerate([('introduction','Why I built an AI roundtable'),('made-once','Podcast cast, voices and visual identity'),('machinery','Building a podcast production pipeline'),('every-episode','Producing an AI roundtable episode'),('diagram','The podcast’s cloud production workflow')],1):
    cards+=f'<a href="/work/the-horse-and-the-harness/{path}/">{title} →</a>'
   s=s.replace('## One episode, start to finish',cards+'</nav>\n\n## One episode, start to finish',1)
   s=s.replace('## One episode, start to finish',diagram('episode-overview')+'\n\n## One episode, start to finish',1)
@@ -109,4 +117,4 @@ for slug,name,first in files:
    raise ValueError('Expected the memory ASCII flow in every-episode')
  # Exhibit labels remain visible; long quoted artifacts become readable body text in the layout.
  (dest/(slug+'.md')).write_text(s+'\n')
-print('Prepared five private draft pages in .drafts/.')
+print('Prepared six private draft pages in .drafts/.')

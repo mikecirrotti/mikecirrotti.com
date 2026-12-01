@@ -6,7 +6,7 @@ const root=process.argv[2] ?? 'dist';
 const preview=harnessPreviewEnabled();
 const prefix='work/the-horse-and-the-harness';
 const exists=async path=>{try{await access(path);return true;}catch{return false;}};
-const routes=['','made-once','machinery','every-episode','diagram'];
+const routes=['','introduction','made-once','machinery','every-episode','diagram'];
 for(const route of routes){
  const path=join(root,prefix,route,'index.html');
  if(await exists(path)){
