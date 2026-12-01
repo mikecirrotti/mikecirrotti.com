@@ -99,3 +99,15 @@ the shared illustration caption. Other scenes remain placeholders. Thirteen test
 and production builds pass. All three approved figures passed 30 image/layout checks across
 320, 390, 768, 1024 and 1440 pixels in both themes, with desktop research and dark phone
 table-read renders visually inspected.
+
+## Approved booking opener — December 1
+
+The overview now opens with approved ensemble booking v01, retaining the whole ten-character
+company. Its caption identifies Monica and the four booked guests and names the other five
+recurring guests. A normal View full image link opens the larger local derivative for phone
+readers; no automatic crop removes cast members. The made-once character-design placeholder
+remains separate. The manifest uses episode-booking for this episode-level scene.
+
+Thirteen tests, preview and production builds pass. Ten image/layout checks cover 320, 390,
+768, 1024 and 1440 pixels in both themes, including the full-image response and all ten names.
+The phone render was visually inspected.

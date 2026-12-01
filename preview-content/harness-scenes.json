@@ -25,5 +25,15 @@
     "alt": "Theater metaphor: a director cues Sarah at a rehearsal table while Daniel, Luis and Katie listen beside their separate research folders.",
     "status": "approved",
     "version": "v01"
+  },
+  "episode-booking": {
+    "src": "/assets/harness/episode-booking-v01-1408.webp",
+    "srcset": "/assets/harness/episode-booking-v01-704.webp 704w, /assets/harness/episode-booking-v01-1408.webp 1408w",
+    "width": 1408,
+    "height": 786,
+    "alt": "Theater metaphor: Monica, Daniel, Sarah, Luis and Katie gather at the booking table, with Edward, Iryna, Jack, Nadia and Tariq behind them.",
+    "status": "approved",
+    "version": "v01",
+    "full": "/assets/harness/episode-booking-v01-1408.webp"
   }
 }

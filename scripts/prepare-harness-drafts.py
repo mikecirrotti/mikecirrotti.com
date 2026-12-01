@@ -10,6 +10,7 @@ dest=root/'.drafts'
 dest.mkdir(exist_ok=True)
 scene_assets=json.loads((root/'preview-content/harness-scenes.json').read_text())
 scenes={
+'episode-booking':('01','One recurring cast. A different panel for each topic.','Monica hosts this episode with Daniel, Sarah, Luis and Katie. Other recurring guests: Edward, Iryna, Jack, Nadia and Tariq.','cards'),
 'casting-booking':('01','Casting and booking','Characters are designed once; a panel is booked for each topic.','cards'),
 'dramaturg-research':('02',"The dramaturg's research","Each panelist's questions lead to a separate research dossier.",'desk'),
 'green-room':('03','The green room','Panelists share their positions while keeping their underlying research separate.','table'),
@@ -23,7 +24,8 @@ def figure(key,wide=False):
  n,title,caption,kind=scenes[key]
  asset=scene_assets.get(key)
  if asset and asset.get('status')=='approved':
-  return f'<figure class="scene scene-image" data-scene="{key}"><img src="{html.escape(asset["src"],quote=True)}" srcset="{html.escape(asset["srcset"],quote=True)}" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{html.escape(asset["alt"],quote=True)}" /><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)} <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>'
+  full=f'<p><a href="{html.escape(asset["full"],quote=True)}">View full image</a></p>' if asset.get('full') else ''
+  return f'<figure class="scene scene-image" data-scene="{key}"><img src="{html.escape(asset["src"],quote=True)}" srcset="{html.escape(asset["srcset"],quote=True)}" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{html.escape(asset["alt"],quote=True)}" /><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}{full} <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>'
  if kind=='table':
   drawing='<ellipse cx="300" cy="210" rx="165" ry="58" fill="currentColor" opacity=".08"/><ellipse cx="300" cy="210" rx="165" ry="58" fill="none" stroke="currentColor"/><path d="M200 260v48m200-48v48M265 190l40-15 40 15-40 15zM275 225l35-12 32 10-35 13z" fill="none" stroke="currentColor"/>'
   for x,y in [(160,160),(250,115),(355,115),(440,160)]:
@@ -39,7 +41,7 @@ def figure(key,wide=False):
  svg=f'<svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/>{drawing}</svg>'
  return f'<figure class="scene {"wide" if wide else ""}" data-scene="{key}"><div class="scene-canvas"><span class="scene-number">Scene {n} / Theater production</span>{svg}<span class="scene-status">Illustration placeholder · {key}</span></div><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}</figcaption></figure>'
 files=[
-('overview','2026-11-27-harness-build-overview-draft.md','performance-release',[]),
+('overview','2026-11-27-harness-build-overview-draft.md','episode-booking',[]),
 ('made-once','2026-11-27-harness-build-made-once-draft.md','casting-booking',[]),
 ('machinery','2026-11-27-harness-build-built-once-draft.md','technical-rehearsal',[]),
 ('every-episode','2026-11-27-harness-build-every-episode-draft.md','dramaturg-research',[
