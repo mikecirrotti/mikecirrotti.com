@@ -111,3 +111,17 @@ remains separate. The manifest uses episode-booking for this episode-level scene
 Thirteen tests, preview and production builds pass. Ten image/layout checks cover 320, 390,
 768, 1024 and 1440 pixels in both themes, including the full-image response and all ten names.
 The phone render was visually inspected.
+
+## Approved Sarah memory scene — December 1
+
+Sarah’s memory v01 replaces its placeholder on Every Episode. Its caption distinguishes the
+detailed latest appearance from earlier summaries and retained positions. Two local WebP sizes
+provide responsive delivery with dimensions, alt text and the shared AI illustration label.
+
+All five approved review images (booking, research, green room, table read and memory) have
+private Drive copies verified by downloading and comparing their bytes. These are review JPEGs;
+full-resolution PNG master backup remains pending provider-download access.
+
+Thirteen tests, hosted preview and production builds pass. The memory figure passed ten
+image/layout checks across five widths and both themes. Dark phone and light desktop renders
+were visually inspected. Production output still excludes all unpublished draft routes.

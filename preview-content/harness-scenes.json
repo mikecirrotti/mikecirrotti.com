@@ -35,5 +35,14 @@
     "status": "approved",
     "version": "v01",
     "full": "/assets/harness/episode-booking-v01-1408.webp"
+  },
+  "memory-archive": {
+    "src": "/assets/harness/memory-review-v01-1056.webp",
+    "srcset": "/assets/harness/memory-review-v01-528.webp 528w, /assets/harness/memory-review-v01-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: Sarah reviews a journal and a substantial recent script, with compact summary cards nearby, older records retained behind her, and her green folder ready for the next booking.",
+    "status": "approved",
+    "version": "v01"
   }
 }

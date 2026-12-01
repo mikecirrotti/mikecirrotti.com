@@ -18,7 +18,7 @@ scenes={
 'directors-notes':('05',"Notes and revision",'I review the script and listen to the takes, then decide what needs changing.','desk'),
 'technical-rehearsal':('06','Technical rehearsal','The cue sheet keeps sound, speaker lighting and captions aligned.','lights'),
 'performance-release':('07','Performance and release','The approved episode is uploaded privately; I decide when it becomes public.','lights'),
-'memory-archive':('08','The memory archive','What was said and reflected on becomes context for the next booking.','cards'),
+'memory-archive':('08',"Sarah's memory",'Her latest appearance stays detailed. Earlier episodes return as summaries and positions, ready to inform the next booking.','cards'),
 }
 def figure(key,wide=False):
  n,title,caption,kind=scenes[key]
