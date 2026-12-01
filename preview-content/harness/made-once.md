@@ -87,6 +87,8 @@ reviewed each sheet by eye. Sarah's close-up cut off the crown of her hair despi
 for headroom. I approved a repair with OpenAI image generation, preserving her face and clothing.
 The supplied sheet remains unchanged; the added hair is a plausible reconstruction.
 
+<figure class="scene artifact-comparison" data-exhibit="sarah-headshots"><div class="artifact-grid"><div class="artifact-item artifact-sheet"><span class="artifact-label">The preserved supplied sheet</span><img src="/assets/harness/sarah-supplied-sheet-1056.webp" srcset="/assets/harness/sarah-supplied-sheet-528.webp 528w, /assets/harness/sarah-supplied-sheet-1056.webp 1056w" sizes="(max-width:499px) calc(100vw - 2.5rem), 42rem" width="1056" height="597" loading="lazy" decoding="async" alt="Sarah’s original character sheet: the left close-up cuts off the crown of her hair, while the full-body view includes her complete head and shoes." /></div><div class="artifact-item artifact-repair"><span class="artifact-label">The approved crown repair</span><img src="/assets/harness/sarah-crown-repaired-528.webp" srcset="/assets/harness/sarah-crown-repaired-264.webp 264w, /assets/harness/sarah-crown-repaired-528.webp 528w" sizes="(max-width:499px) calc(100vw - 2.5rem), 21rem" width="528" height="528" loading="lazy" decoding="async" alt="Sarah’s approved square portrait with the reconstructed crown and space above her hair." /></div><div class="artifact-item artifact-selected"><span class="artifact-label">The selected show headshot</span><img src="/assets/harness/sarah-selected-headshot-528.webp" srcset="/assets/harness/sarah-selected-headshot-264.webp 264w, /assets/harness/sarah-selected-headshot-528.webp 528w" sizes="(max-width:499px) calc(100vw - 2.5rem), 21rem" width="528" height="528" loading="lazy" decoding="async" alt="Sarah’s selected circular headshot with a white background and a violet AI badge." /></div></div><figcaption><strong>From character sheet to show headshot</strong>The supplied sheet stays unchanged. The crown repair is a generated reconstruction; the selected circle retains it and adds the show’s AI badge. <span class="illustration-label">Actual project assets, shown as web-sized copies.</span></figcaption></figure>
+
 > **Exhibit 2 · Sarah's sheet and the headroom it missed**  
 > Made by: Higgsfield, from a brief based on her card; sheet supplied by me  
 > Checked by: me, by eye; the close-up crops the crown  
@@ -95,7 +97,7 @@ The supplied sheet remains unchanged; the added hair is a plausible reconstructi
 >
 > Brief excerpt: Show the ENTIRE head, crown and all hair in the left portrait. Leave a clearly visible continuous band of plain white background ABOVE the highest hair.
 >
-> Display pair: the complete supplied sheet (1536 × 869), then the crown-repaired portrait. The full-body view has her complete head; the close-up is the view that needed repair.
+> The supplied sheet is 1536 × 869. Its full-body view has her complete head; the close-up is the view that needed repair.
 
 After that repair, ordinary image tools prepared the approved portrait: a white background,
 a circular mask and a violet badge with a sparkle and "AI" in the corner. The badge travels with
@@ -120,6 +122,8 @@ American accent, mid pitch, warm and clear"), and each design call returned thre
 seat's introduction line. I listened and picked one take per seat, and that voice was saved to the
 account. A rule from the start was that every seat gets its own voice, audibly different from every
 other, so a listener can tell who's talking without captions.
+
+<figure class="scene scene-image" data-scene="voice-selection"><img src="/assets/harness/voice-selection-v02-1056.webp" srcset="/assets/harness/voice-selection-v02-528.webp 528w, /assets/harness/voice-selection-v02-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a producer listens through headphones while selecting one of three physical voice-audition cards marked with abstract sound waves." /><figcaption><strong>Choosing a voice</strong>I listen to the candidates and choose a voice that stays distinct from the rest of the cast. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 > **Exhibit 4 · Sarah's voice: three design rounds, then a choice beside Monica**  
 > Made by: ElevenLabs Voice Design; comparison clips assembled by code  

@@ -30,6 +30,8 @@ writes the script, Monica first. Reordering the booked panelists changes the spe
 code change. And deleting the AI disclosure from the show's settings sends the run down the "needs
 fixing" branch instead of letting it reach me.
 
+<figure class="scene scene-image" data-scene="blocking-rehearsal"><img src="/assets/harness/blocking-rehearsal-v01-1056.webp" srcset="/assets/harness/blocking-rehearsal-v01-528.webp 528w, /assets/harness/blocking-rehearsal-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a stage manager places plain wooden stand-ins on taped floor positions before the cast arrives." /><figcaption><strong>Rehearsing the machinery</strong>Stand-in dialogue exercises the routing and checks before model calls are added. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
+
 > **Exhibit 1 · the stand-in rehearsal, rerun without a model**  
 > Made by: code, no model  
 > Checked by: the current graph's script checks  
@@ -84,6 +86,8 @@ meant paying for every model call before the pause again, and getting different 
 
 That file has to survive for a later process to resume it. Running in the cloud doesn't make the
 checkpoint portable: replacing the environment can still lose it unless it's preserved separately.
+
+<figure class="scene scene-image" data-scene="pause-resume"><div class="pause-labels"><span>Paused</span><span>Resumed</span></div><img src="/assets/harness/pause-resume-v01-1056.webp" srcset="/assets/harness/pause-resume-v01-528.webp 528w, /assets/harness/pause-resume-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor in two matched views: an empty cue station is paused at night with its clipboard retained; later, the producer returns to the marked place and resumes at the same station." /><figcaption><strong>Pause, then pick up where I left off</strong>A saved checkpoint lets a later process resume the same run after my decision. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 > **Exhibit 2 · a saved pause and a production approval later in the log**  
 > Made by: LangGraph for rehearsal history; code for the S1 E4 log  

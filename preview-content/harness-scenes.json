@@ -80,5 +80,32 @@
     "alt": "Theater metaphor: a producer holds the final cue sheet beside the booth controls, looking toward a closed green curtain before release.",
     "status": "selected-for-preview",
     "version": "v01"
+  },
+  "voice-selection": {
+    "src": "/assets/harness/voice-selection-v02-1056.webp",
+    "srcset": "/assets/harness/voice-selection-v02-528.webp 528w, /assets/harness/voice-selection-v02-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: a producer listens through headphones while selecting one of three physical voice-audition cards marked with abstract sound waves.",
+    "status": "selected-for-preview",
+    "version": "v02"
+  },
+  "blocking-rehearsal": {
+    "src": "/assets/harness/blocking-rehearsal-v01-1056.webp",
+    "srcset": "/assets/harness/blocking-rehearsal-v01-528.webp 528w, /assets/harness/blocking-rehearsal-v01-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: a stage manager places plain wooden stand-ins on taped floor positions before the cast arrives.",
+    "status": "selected-for-preview",
+    "version": "v01"
+  },
+  "pause-resume": {
+    "src": "/assets/harness/pause-resume-v01-1056.webp",
+    "srcset": "/assets/harness/pause-resume-v01-528.webp 528w, /assets/harness/pause-resume-v01-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor in two matched views: an empty cue station is paused at night with its clipboard retained; later, the producer returns to the marked place and resumes at the same station.",
+    "status": "selected-for-preview",
+    "version": "v01"
   }
 }

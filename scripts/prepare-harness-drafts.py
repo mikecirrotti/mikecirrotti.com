@@ -18,6 +18,9 @@ scenes={
 'directors-notes':('05',"Notes and revision",'I review the script and listen to the takes, then decide what needs changing.','desk'),
 'technical-rehearsal':('06','Technical rehearsal','The cue sheet keeps sound, speaker lighting and captions aligned.','lights'),
 'performance-release':('07','Performance and release','The approved episode is uploaded privately; I decide when it becomes public.','lights'),
+'voice-selection':('09','Choosing a voice','I listen to the candidates and choose a voice that stays distinct from the rest of the cast.','desk'),
+'blocking-rehearsal':('10','Rehearsing the machinery','Stand-in dialogue exercises the routing and checks before model calls are added.','lights'),
+'pause-resume':('11','Pause, then pick up where I left off','A saved checkpoint lets a later process resume the same run after my decision.','desk'),
 'memory-archive':('08',"Sarah's memory",'Her latest appearance stays detailed. Earlier episodes return as summaries and positions, ready to inform the next booking.','cards'),
 }
 def figure(key,wide=False):
@@ -25,7 +28,8 @@ def figure(key,wide=False):
  asset=scene_assets.get(key)
  if asset and asset.get('status') in ('approved','selected-for-preview'):
   full=f'<p><a href="{html.escape(asset["full"],quote=True)}">View full image</a></p>' if asset.get('full') else ''
-  return f'<figure class="scene scene-image" data-scene="{key}"><img src="{html.escape(asset["src"],quote=True)}" srcset="{html.escape(asset["srcset"],quote=True)}" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{html.escape(asset["alt"],quote=True)}" /><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}{full} <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>'
+  phases='<div class="pause-labels"><span>Paused</span><span>Resumed</span></div>' if key=='pause-resume' else ''
+  return f'<figure class="scene scene-image" data-scene="{key}">{phases}<img src="{html.escape(asset["src"],quote=True)}" srcset="{html.escape(asset["srcset"],quote=True)}" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{html.escape(asset["alt"],quote=True)}" /><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}{full} <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>'
  if kind=='table':
   drawing='<ellipse cx="300" cy="210" rx="165" ry="58" fill="currentColor" opacity=".08"/><ellipse cx="300" cy="210" rx="165" ry="58" fill="none" stroke="currentColor"/><path d="M200 260v48m200-48v48M265 190l40-15 40 15-40 15zM275 225l35-12 32 10-35 13z" fill="none" stroke="currentColor"/>'
   for x,y in [(160,160),(250,115),(355,115),(440,160)]:
@@ -40,6 +44,13 @@ def figure(key,wide=False):
   drawing='<path d="M130 235h340m-310 0v70m280-70v70M170 135h90v75h-90zM280 155h70v55h-70zM370 115h60v95h-60z" fill="none" stroke="currentColor"/><path d="M182 155h65m-65 15h50m-50 15h60M290 175h45m-45 15h35M382 138h35m-35 15h30" stroke="currentColor"/>'
  svg=f'<svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/>{drawing}</svg>'
  return f'<figure class="scene {"wide" if wide else ""}" data-scene="{key}"><div class="scene-canvas"><span class="scene-number">Scene {n} / Theater production</span>{svg}<span class="scene-status">Illustration placeholder · {key}</span></div><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}</figcaption></figure>'
+def sarah_assets():
+ items=[('sheet','The preserved supplied sheet','sarah-supplied-sheet',1056,597,'Sarah’s original character sheet: the left close-up cuts off the crown of her hair, while the full-body view includes her complete head and shoes.'),('repair','The approved crown repair','sarah-crown-repaired',528,528,'Sarah’s approved square portrait with the reconstructed crown and space above her hair.'),('selected','The selected show headshot','sarah-selected-headshot',528,528,'Sarah’s selected circular headshot with a white background and a violet AI badge.')]
+ cards=''
+ for kind,label,name,w,h,alt in items:
+  small=w//2
+  cards+=f'<div class="artifact-item artifact-{kind}"><span class="artifact-label">{label}</span><img src="/assets/harness/{name}-{w}.webp" srcset="/assets/harness/{name}-{small}.webp {small}w, /assets/harness/{name}-{w}.webp {w}w" sizes="(max-width:499px) calc(100vw - 2.5rem), {"42rem" if kind=="sheet" else "21rem"}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{html.escape(alt,quote=True)}" /></div>'
+ return '<figure class="scene artifact-comparison" data-exhibit="sarah-headshots"><div class="artifact-grid">'+cards+'</div><figcaption><strong>From character sheet to show headshot</strong>The supplied sheet stays unchanged. The crown repair is a generated reconstruction; the selected circle retains it and adds the show’s AI badge. <span class="illustration-label">Actual project assets, shown as web-sized copies.</span></figcaption></figure>'
 files=[
 ('overview','2026-11-27-harness-build-overview-draft.md','episode-booking'),
 ('made-once','2026-11-27-harness-build-made-once-draft.md',None),
@@ -59,6 +70,12 @@ for slug,name,first in files:
   s=s[:pos]+'\n\n'+figure(first)+'\n\n'+s[pos:]
  if slug=='made-once':
   s=after_opening_paragraph(s,'## Casting','casting-booking')
+  s=after_opening_paragraph(s,'### The voices','voice-selection')
+  s=s.replace('> **Exhibit 2 · Sarah',sarah_assets()+'\n\n> **Exhibit 2 · Sarah',1)
+  s=s.replace('> Display pair: the complete supplied sheet (1536 × 869), then the crown-repaired portrait. The full-body view has her complete head; the close-up is the view that needed repair.', '> The supplied sheet is 1536 × 869. Its full-body view has her complete head; the close-up is the view that needed repair.')
+ if slug=='machinery':
+  s=s.replace('> **Exhibit 1 ·',figure('blocking-rehearsal')+'\n\n> **Exhibit 1 ·',1)
+  s=s.replace('> **Exhibit 2 ·',figure('pause-resume')+'\n\n> **Exhibit 2 ·',1)
  if slug=='every-episode':
   s=after_opening_paragraph(s,'## Research and dossiers','dramaturg-research')
   s=after_opening_paragraph(s,'## The green room and the script','green-room')

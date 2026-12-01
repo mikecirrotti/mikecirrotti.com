@@ -153,3 +153,27 @@ and production builds pass. Fifty page/theme/viewport checks verify 90 scene-ima
 320, 390, 768, 1024 and 1440 pixels, all images loaded with alt text, no illustration placeholders,
 no page overflow, section placement and noindex. New scene phone/desktop renders were visually
 inspected. Production output excludes unpublished routes and public index references.
+
+## Additional Made Once and Machinery imagery — December 1
+
+A fresh authorization allowed up to 20 Higgsfield credits, sequential generation and private
+Drive filing. Four jobs were quoted at 2 credits each, 8 total: voice selection v01 and v02,
+blocking rehearsal v01 and pause/resume v01. Voice v02 removes duplicate headphones and an
+inverted portrait from v01. Three selected scenes have verified private PNG master backups.
+
+Made Once adds a voice-selection scene after its opening voice-design explanation and an actual
+project-asset comparison near the headshot discussion: preserved supplied sheet, approved crown
+repair and selected badged headshot. The exact supplied JPEG was checked against its recorded
+SHA-256. Web copies are resized only; the originals and approved repair remain unchanged. The
+comparison is explicitly labeled as project assets, separate from theater illustrations, with
+responsive paired cards on desktop and stacked cards on phones.
+
+Machinery adds a stand-in blocking rehearsal before the first code-only exhibit and a matched
+paused/resumed station before the checkpoint evidence. Its phase labels are HTML. The adjacent
+text retains the warning that the checkpoint must survive on the runtime; the image does not
+claim portable state or unattended operation. Existing scene selections and evidence stay intact.
+
+Thirteen tests and preview/production builds pass. Fifty page/theme/viewport checks cover 150
+image renders across five widths and both themes, including all three source assets. No scene
+placeholders, page overflow or image-loading failures were found. New scene and source-asset
+phone/desktop renders were visually inspected. Production output still excludes the drafts.
