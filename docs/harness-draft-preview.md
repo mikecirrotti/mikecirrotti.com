@@ -90,3 +90,12 @@ no external media request. Private generation receipts and Drive IDs stay outsid
 
 The build guard and 13 tests pass. The approved image was rendered at 320, 390, 768, 1024 and
 1440 pixels in both themes, with image loading, alt text and page overflow checked.
+
+## Approved research and table read — December 1
+
+The scene manifest now also selects dramaturg-research v03 and table-read v01, approved by Mike.
+Each uses two local WebP sizes, explicit dimensions, responsive source selection, alt text and
+the shared illustration caption. Other scenes remain placeholders. Thirteen tests, hosted preview
+and production builds pass. All three approved figures passed 30 image/layout checks across
+320, 390, 768, 1024 and 1440 pixels in both themes, with desktop research and dark phone
+table-read renders visually inspected.
