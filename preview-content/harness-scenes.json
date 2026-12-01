@@ -44,5 +44,41 @@
     "alt": "Theater metaphor: Sarah reviews a journal and a substantial recent script, with compact summary cards nearby, older records retained behind her, and her green folder ready for the next booking.",
     "status": "approved",
     "version": "v01"
+  },
+  "casting-booking": {
+    "src": "/assets/harness/casting-booking-v01-1056.webp",
+    "srcset": "/assets/harness/casting-booking-v01-528.webp 528w, /assets/harness/casting-booking-v01-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: character-development materials for Sarah lie on a worktable: a card portfolio, a sheet with her portrait and full-body design, audition cards and headphones.",
+    "status": "selected-for-preview",
+    "version": "v01"
+  },
+  "directors-notes": {
+    "src": "/assets/harness/directors-notes-v03-1056.webp",
+    "srcset": "/assets/harness/directors-notes-v03-528.webp 528w, /assets/harness/directors-notes-v03-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: a silver-haired producer compares script pages and marks a draft with a pencil, with one green folder and resting headphones nearby.",
+    "status": "selected-for-preview",
+    "version": "v03"
+  },
+  "technical-rehearsal": {
+    "src": "/assets/harness/technical-rehearsal-v02-1056.webp",
+    "srcset": "/assets/harness/technical-rehearsal-v02-528.webp 528w, /assets/harness/technical-rehearsal-v02-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: a stage manager follows a cue sheet at a control desk while Sarah\u2019s central portrait is illuminated and four inactive portrait positions remain dark.",
+    "status": "selected-for-preview",
+    "version": "v02"
+  },
+  "performance-release": {
+    "src": "/assets/harness/performance-release-v01-1408.webp",
+    "srcset": "/assets/harness/performance-release-v01-704.webp 704w, /assets/harness/performance-release-v01-1408.webp 1408w",
+    "width": 1408,
+    "height": 786,
+    "alt": "Theater metaphor: a producer holds the final cue sheet beside the booth controls, looking toward a closed green curtain before release.",
+    "status": "selected-for-preview",
+    "version": "v01"
   }
 }

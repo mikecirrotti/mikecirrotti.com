@@ -5,10 +5,6 @@ worked for that episode, with my decisions alongside the steps they authorize. A
 where work happens or records live; an approval is a decision I make while reviewing that work.
 The YouTube API is its software interface; credentials authorize the uploader to act as the channel.
 
-<figure class="scene wide" data-scene="technical-rehearsal"><div class="scene-canvas"><span class="scene-number">Scene 06 / Theater production</span><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/><path d="M110 90h380v210H110zM110 90l55 40v170m325-210-55 40v170M110 300h380" fill="none" stroke="currentColor"/><path d="M300 95l-65 195h130z" fill="currentColor" opacity=".09"/><circle cx="300" cy="200" r="18" fill="none" stroke="currentColor"/><path d="M276 270v-25q24-25 48 0v25M210 315h180l20 25H190z" fill="none" stroke="currentColor"/></svg><span class="scene-status">Illustration placeholder · technical-rehearsal</span></div><figcaption><strong>Technical rehearsal</strong>The cue sheet keeps sound, speaker lighting and captions aligned.</figcaption></figure>
-
-
-
 ```text
 ME                             CODEX CLOUD                       CONNECTED SERVICES
                                repository and Python runtime

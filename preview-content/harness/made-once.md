@@ -5,16 +5,14 @@ look and sound of the show, and the YouTube channel. In theater terms this is pr
 casting, building the set, writing the house music and getting the venue licensed. Each one was
 my call by eye or by ear, and each one was then fixed in a file so no episode has to make it again.
 
-<figure class="scene " data-scene="casting-booking"><div class="scene-canvas"><span class="scene-number">Scene 01 / Theater production</span><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/><path d="M120 100h360v190H120zM120 145h360m-240-45v190m120-190v190" fill="none" stroke="currentColor"/><rect x="145" y="165" width="70" height="90" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><circle cx="180" cy="195" r="12" fill="none" stroke="currentColor"/><path d="M160 235q20-35 40 0" fill="none" stroke="currentColor"/><rect x="265" y="165" width="70" height="90" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><circle cx="300" cy="195" r="12" fill="none" stroke="currentColor"/><path d="M280 235q20-35 40 0" fill="none" stroke="currentColor"/><rect x="385" y="165" width="70" height="90" rx="3" fill="currentColor" fill-opacity=".06" stroke="currentColor"/><circle cx="420" cy="195" r="12" fill="none" stroke="currentColor"/><path d="M400 235q20-35 40 0" fill="none" stroke="currentColor"/></svg><span class="scene-status">Illustration placeholder · casting-booking</span></div><figcaption><strong>Casting and booking</strong>Characters are designed once; a panel is booked for each topic.</figcaption></figure>
-
-
-
 ## Casting
 
 Before any model writes a line, each of the show's ten characters exists three ways: as a card that
 says who they are, a headshot that shows it, and a voice. Monica is the standing host, and the
 other nine are one pool of panelists, booked a few at a time by how well they fit the topic. I spent
 more time on this part than on any other.
+
+<figure class="scene scene-image" data-scene="casting-booking"><img src="/assets/harness/casting-booking-v01-1056.webp" srcset="/assets/harness/casting-booking-v01-528.webp 528w, /assets/harness/casting-booking-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: character-development materials for Sarah lie on a worktable: a card portfolio, a sheet with her portrait and full-body design, audition cards and headphones." /><figcaption><strong>Creating the cast</strong>Each character starts with a card, a character sheet and a voice I choose. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 Here is what Sarah is made of, before following her through S1 E4:
 

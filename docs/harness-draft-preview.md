@@ -125,3 +125,31 @@ full-resolution PNG master backup remains pending provider-download access.
 Thirteen tests, hosted preview and production builds pass. The memory figure passed ten
 image/layout checks across five widths and both themes. Dark phone and light desktop renders
 were visually inspected. Production output still excludes all unpublished draft routes.
+
+## Complete still-image journey and placement pass — December 1
+
+Mike authorized sequential generation, delegated selection for the unpublished preview, private
+Drive backups and a ceiling of 20 Higgsfield credits. Five generations were quoted at 2 credits
+each (10 total): notes v03, character creation v01, technical rehearsal v01 and v02, release v01.
+Technical v01 was superseded because inactive portraits repeated the active character.
+
+Nine scene images now replace every illustration placeholder. The four new selections are marked
+selected-for-preview in the scene manifest, keeping delegated selection distinct from Mike’s
+earlier individual approvals. Each uses local responsive WebP assets, dimensions, meaningful
+alt text and the AI-generated theater illustration caption.
+
+Booking remains the overview opener. Character creation sits within Casting and has a distinct
+caption about card, sheet and chosen voice. Research, green room, memory and publishing images
+follow the relevant section’s opening explanation; Writing the script and Review and revision
+provide headings for their scenes. Technical rehearsal appears once, on Machinery; the cloud
+diagram page leads with its actual workflow. Existing evidence exhibits remain intact.
+
+The provider-download restriction is resolved. All nine selected full-resolution PNG masters
+are backed up privately, with unshared metadata checked and fresh Drive downloads compared
+byte-for-byte and by SHA-256. Private receipts, manifests and Drive IDs stay outside this repo.
+
+Thirteen tests pass with the environment permissions needed by subprocess checks. Hosted-preview
+and production builds pass. Fifty page/theme/viewport checks verify 90 scene-image renders at
+320, 390, 768, 1024 and 1440 pixels, all images loaded with alt text, no illustration placeholders,
+no page overflow, section placement and noindex. New scene phone/desktop renders were visually
+inspected. Production output excludes unpublished routes and public index references.

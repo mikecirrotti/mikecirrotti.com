@@ -6,10 +6,6 @@ the picture, and publishing. I'll follow one panelist through the latest episode
 what does an approval actually prove?* She's Sarah, the panel's scientist, whose research lane is papers,
 benchmarks and evaluation reports, and S1 E4 is her third episode on air.
 
-<figure class="scene scene-image" data-scene="dramaturg-research"><img src="/assets/harness/dramaturg-research-v03-1056.webp" srcset="/assets/harness/dramaturg-research-v03-528.webp 528w, /assets/harness/dramaturg-research-v03-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a dramaturg compares an open book with a source page amid archive boxes, books, scripts and playbills, with Sarah’s green folder on the desk." /><figcaption><strong>The dramaturg&#x27;s research</strong>Each panelist&#x27;s questions lead to a separate research dossier. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
-
-
-
 It also shows how memory can lead to a new topic. At the end of S1 E3, Sarah's model wrote a reflection naming a trial she wanted to see next.
 It would compare approvals showing the consequences before the click with bare prompts. Two of her
 colleagues named the same gap. That note became the topic of S1 E4, so before any research started,
@@ -34,6 +30,8 @@ episodes it participated in, and the topic: its questions, its lane, the stronge
 own view, and what would change its mind. Where its memory says it meant to look into something next
 time, or couldn't answer a colleague's point last time, that shapes the questions. Monica's request
 covers common misconceptions only, since she asks and doesn't research.
+
+<figure class="scene scene-image" data-scene="dramaturg-research"><img src="/assets/harness/dramaturg-research-v03-1056.webp" srcset="/assets/harness/dramaturg-research-v03-528.webp 528w, /assets/harness/dramaturg-research-v03-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a dramaturg compares an open book with a source page amid archive boxes, books, scripts and playbills, with Sarah’s green folder on the desk." /><figcaption><strong>The dramaturg&#x27;s research</strong>Each panelist&#x27;s questions lead to a separate research dossier. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 > **Exhibit 2 · the line that started S1 E4, and the request that grew from it**  
 > Made by: Sarah's model (the S1 E3 reflection), then her model again (the S1 E4 request)  
@@ -71,8 +69,6 @@ not searches, and never stopped them; a cap on total results held. And in S1 E2,
 five quotes failed the check because they weren't quite the source's words. I had them corrected to
 the exact words rather than loosening the check.
 
-<figure class="scene scene-image" data-scene="green-room"><img src="/assets/harness/green-room-v02-1056.webp" srcset="/assets/harness/green-room-v02-528.webp 528w, /assets/harness/green-room-v02-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: Sarah gestures toward loose briefs while Daniel, Luis and Katie listen, with separate closed research folders beside each panelist." /><figcaption><strong>The green room</strong>Panelists share their positions while keeping their underlying research separate. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
-
 ## The green room and the script
 
 Once the dossiers pass, each panelist writes a position memo from its own research and memory.
@@ -82,6 +78,10 @@ they clash. A panelist can file up to two follow-up requests, each naming the ma
 The director rules on each one, with a one-line reason, and approves only what sits in the
 requester's lane and isn't already covered. Approved follow-ups are searched within a budget I set,
 and I see the rulings at one more pause.
+
+<figure class="scene scene-image" data-scene="green-room"><img src="/assets/harness/green-room-v02-1056.webp" srcset="/assets/harness/green-room-v02-528.webp 528w, /assets/harness/green-room-v02-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: Sarah gestures toward loose briefs while Daniel, Luis and Katie listen, with separate closed research folders beside each panelist." /><figcaption><strong>The green room</strong>Panelists share their positions while keeping their underlying research separate. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
+
+### Writing the script
 
 <figure class="scene scene-image" data-scene="table-read"><img src="/assets/harness/table-read-v01-1056.webp" srcset="/assets/harness/table-read-v01-528.webp 528w, /assets/harness/table-read-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a director cues Sarah at a rehearsal table while Daniel, Luis and Katie listen beside their separate research folders." /><figcaption><strong>The table read</strong>The director cues the next speaker; each panelist writes its own response. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
@@ -103,7 +103,9 @@ lets more than four panel turns pass without her.
 > 
 > Your own number also has a catch. Most of that drop came from adding information, not from the consequence sentence. Adding that sentence to a full event log moved unsafe approvals only from 39 of 120 to 29 of 120, and that difference could be chance. Compared with the conventional prompt, the consequence version roughly doubled decision time, and legitimate approvals slipped from about 92% to 86%. Richer information helped in that test; the extra value of the consequence sentence, and your recovery proposal, remain open.
 
-<figure class="scene " data-scene="directors-notes"><div class="scene-canvas"><span class="scene-number">Scene 05 / Theater production</span><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/><path d="M130 235h340m-310 0v70m280-70v70M170 135h90v75h-90zM280 155h70v55h-70zM370 115h60v95h-60z" fill="none" stroke="currentColor"/><path d="M182 155h65m-65 15h50m-50 15h60M290 175h45m-45 15h35M382 138h35m-35 15h30" stroke="currentColor"/></svg><span class="scene-status">Illustration placeholder · directors-notes</span></div><figcaption><strong>Notes and revision</strong>I review the script and listen to the takes, then decide what needs changing.</figcaption></figure>
+### Review and revision
+
+<figure class="scene scene-image" data-scene="directors-notes"><img src="/assets/harness/directors-notes-v03-1056.webp" srcset="/assets/harness/directors-notes-v03-528.webp 528w, /assets/harness/directors-notes-v03-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: a silver-haired producer compares script pages and marks a draft with a pencil, with one green folder and resting headphones nearby." /><figcaption><strong>Notes and revision</strong>I review the script and listen to the takes, then decide what needs changing. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 At the script pause I read the whole draft with its warnings beside it, and ask for changes before I
 approve it. In S1 E2 my edits ran from A to I, from plainer glosses to how a panelist hands off to a
@@ -119,8 +121,6 @@ to ask the speaker by name for evidence. The fact check itself moved here.
 For the first three episodes it ran after the audio and video, just before upload. A drift found
 then could stand as aired, be corrected in the description, or be fixed with a paid take. Since S1 E4 it runs before any voice is paid for.
 
-<figure class="scene scene-image" data-scene="memory-archive"><img src="/assets/harness/memory-review-v01-1056.webp" srcset="/assets/harness/memory-review-v01-528.webp 528w, /assets/harness/memory-review-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: Sarah reviews a journal and a substantial recent script, with compact summary cards nearby, older records retained behind her, and her green folder ready for the next booking." /><figcaption><strong>Sarah&#x27;s memory</strong>Her latest appearance stays detailed. Earlier episodes return as summaries and positions, ready to inform the next booking. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
-
 ## Season memory
 
 After I approve the script, code copies what each panelist said aloud into its ledger, along with
@@ -130,6 +130,8 @@ holding a URL or a number nobody said aloud. Before the panelist's next booking,
 working memory from those files: the last episode in full, the two or three before it summarized,
 older ones reduced to positions held and changed. That's the file in Exhibit 1. No model ever writes
 to a card, so the character stays mine while the memory grows.
+
+<figure class="scene scene-image" data-scene="memory-archive"><img src="/assets/harness/memory-review-v01-1056.webp" srcset="/assets/harness/memory-review-v01-528.webp 528w, /assets/harness/memory-review-v01-1056.webp 1056w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1056" height="708" loading="lazy" decoding="async" alt="Theater metaphor: Sarah reviews a journal and a substantial recent script, with compact summary cards nearby, older records retained behind her, and her green folder ready for the next booking." /><figcaption><strong>Sarah&#x27;s memory</strong>Her latest appearance stays detailed. Earlier episodes return as summaries and positions, ready to inform the next booking. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 > **Exhibit 5 · Sarah's reflection after S1 E4, "Next time"**  
 > Made by: Sarah's model, from the approved script  
@@ -189,8 +191,6 @@ to detect who is talking. The same timings write the captions file, with the scr
 What went wrong in the picture: the title is drawn into the frames, so when S1 E3 moved in the air
 order, its approved video still said its old episode number and had to be rebuilt.
 
-<figure class="scene " data-scene="performance-release"><div class="scene-canvas"><span class="scene-number">Scene 07 / Theater production</span><svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/><path d="M110 90h380v210H110zM110 90l55 40v170m325-210-55 40v170M110 300h380" fill="none" stroke="currentColor"/><path d="M300 95l-65 195h130z" fill="currentColor" opacity=".09"/><circle cx="300" cy="200" r="18" fill="none" stroke="currentColor"/><path d="M276 270v-25q24-25 48 0v25M210 315h180l20 25H190z" fill="none" stroke="currentColor"/></svg><span class="scene-status">Illustration placeholder · performance-release</span></div><figcaption><strong>Performance and release</strong>The approved episode is uploaded privately; I decide when it becomes public.</figcaption></figure>
-
 ## Publishing
 
 The YouTube listing is mostly assembled from records already in the repo. The chapters come from the
@@ -202,6 +202,8 @@ anything that isn't in an approved dossier. The source links come from the fact
 sheet written at the script pause, so by upload every claim has already been traced. For S1 E1, the
 last time it ran after the audio, 26 of 31 claims matched and I had to decide what to do about five
 that drifted in words already recorded.
+
+<figure class="scene scene-image" data-scene="performance-release"><img src="/assets/harness/performance-release-v01-1408.webp" srcset="/assets/harness/performance-release-v01-704.webp 704w, /assets/harness/performance-release-v01-1408.webp 1408w" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="1408" height="786" loading="lazy" decoding="async" alt="Theater metaphor: a producer holds the final cue sheet beside the booth controls, looking toward a closed green curtain before release." /><figcaption><strong>Performance and release</strong>The approved episode is uploaded privately; I decide when it becomes public. <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>
 
 For S1 E4, the upload ran in Codex's cloud environment. Its Drive connector handled the large media
 files, so there was no manual handoff to my Mac. The cloud runtime had the credentials needed to
