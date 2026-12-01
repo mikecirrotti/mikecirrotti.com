@@ -76,3 +76,17 @@ button and a separate descriptive next-page title so the button fits small scree
 All five pages passed 40 layout/theme checks at 320, 390, 768 and 1440 pixels. Shared Hero
 typography was compared with the existing Engram Wiki page, and chapter/Continue links were
 exercised. Phone and desktop renders were inspected. Image generation remains deferred.
+
+## First approved illustration — December 1
+
+The green-room image v02 is approved. `preview-content/harness-scenes.json` supplies its
+asset paths, responsive sizes, dimensions and alt text to the preparation script. The other
+scenes remain placeholders until individually reviewed. The caption explicitly identifies
+the scene as an AI-generated theater illustration.
+
+Two WebP sizes are optimized from the exact reviewed JPEG derivative; the PNG master remains
+with the provider while its private Drive backup is pending network access. The preview needs
+no external media request. Private generation receipts and Drive IDs stay outside this repo.
+
+The build guard and 13 tests pass. The approved image was rendered at 320, 390, 768, 1024 and
+1440 pixels in both themes, with image loading, alt text and page overflow checked.

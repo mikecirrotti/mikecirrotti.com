@@ -1,0 +1,11 @@
+{
+  "green-room": {
+    "src": "/assets/harness/green-room-v02-1056.webp",
+    "srcset": "/assets/harness/green-room-v02-528.webp 528w, /assets/harness/green-room-v02-1056.webp 1056w",
+    "width": 1056,
+    "height": 708,
+    "alt": "Theater metaphor: Sarah gestures toward loose briefs while Daniel, Luis and Katie listen, with separate closed research folders beside each panelist.",
+    "status": "approved",
+    "version": "v02"
+  }
+}

@@ -1,6 +1,6 @@
 """Prepare ignored preview content from the private wiki exports. No network calls."""
 from pathlib import Path
-import argparse,re,html
+import argparse,re,html,json
 from harness_diagrams import diagram
 parser=argparse.ArgumentParser()
 parser.add_argument('exports',type=Path)
@@ -8,6 +8,7 @@ args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 dest=root/'.drafts'
 dest.mkdir(exist_ok=True)
+scene_assets=json.loads((root/'preview-content/harness-scenes.json').read_text())
 scenes={
 'casting-booking':('01','Casting and booking','Characters are designed once; a panel is booked for each topic.','cards'),
 'dramaturg-research':('02',"The dramaturg's research","Each panelist's questions lead to a separate research dossier.",'desk'),
@@ -20,6 +21,9 @@ scenes={
 }
 def figure(key,wide=False):
  n,title,caption,kind=scenes[key]
+ asset=scene_assets.get(key)
+ if asset and asset.get('status')=='approved':
+  return f'<figure class="scene scene-image" data-scene="{key}"><img src="{html.escape(asset["src"],quote=True)}" srcset="{html.escape(asset["srcset"],quote=True)}" sizes="(max-width:799px) calc(100vw - 2.5rem), 42rem" width="{asset["width"]}" height="{asset["height"]}" loading="lazy" decoding="async" alt="{html.escape(asset["alt"],quote=True)}" /><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)} <span class="illustration-label">AI-generated theater illustration.</span></figcaption></figure>'
  if kind=='table':
   drawing='<ellipse cx="300" cy="210" rx="165" ry="58" fill="currentColor" opacity=".08"/><ellipse cx="300" cy="210" rx="165" ry="58" fill="none" stroke="currentColor"/><path d="M200 260v48m200-48v48M265 190l40-15 40 15-40 15zM275 225l35-12 32 10-35 13z" fill="none" stroke="currentColor"/>'
   for x,y in [(160,160),(250,115),(355,115),(440,160)]:
