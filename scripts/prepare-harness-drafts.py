@@ -101,10 +101,12 @@ for slug,name,first in files:
   reflection,separator,tail=after.partition('\n\nEach page ends')
   if not separator: raise ValueError('Expected closing overview paragraph after commentary')
   s=before.rstrip()+'\n\nEach production page ends'+tail
-  s=s.replace('The pages below come in three groups.', 'Start with the introduction for a short summary and why I built the show. The production pages then come in three groups.',1)
-  s=s.replace('├── Made once (pre-production)','├── Introduction ............ the project and why I built it\n├── Made once (pre-production)',1)
+  opening_end=s.index('\n\n',s.index('\n\n')+2)
+  s=s[:s.index('\n\n')+2]+"The Horse and the Harness is a roundtable podcast about AI, with fictional panelists and synthetic voices. This guide follows how the cast, production machinery and episode workflow fit together, with the checks, review decisions and records behind the finished show. The model is the horse; the harness is the character design, memory, tools and controls that shape its work."+s[opening_end:]
+  s=s.replace('The pages below come in three groups.', 'The production pages come in three groups.',1)
+  s=s.replace('├── Made once (pre-production)','├── Start here .............. the project and why I built it\n├── Production overview ..... a map of how it is made\n├── Made once (pre-production)',1)
   cards='<nav class="project-index" aria-label="Explore this project">'
-  for i,(path,title) in enumerate([('introduction','Why I built an AI roundtable'),('made-once','Podcast cast, voices and visual identity'),('machinery','Building a podcast production pipeline'),('every-episode','Producing an AI roundtable episode'),('diagram','The podcast’s cloud production workflow')],1):
+  for i,(path,title) in enumerate([('made-once','Podcast cast, voices and visual identity'),('machinery','Building a podcast production pipeline'),('every-episode','Producing an AI roundtable episode'),('diagram','The podcast’s cloud production workflow')],1):
    cards+=f'<a href="/work/the-horse-and-the-harness/{path}/">{title} →</a>'
   s=s.replace('## One episode, start to finish',cards+'</nav>\n\n## One episode, start to finish',1)
   s=s.replace('## One episode, start to finish',diagram('episode-overview')+'\n\n## One episode, start to finish',1)

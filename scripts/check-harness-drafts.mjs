@@ -6,7 +6,7 @@ const root=process.argv[2] ?? 'dist';
 const preview=harnessPreviewEnabled();
 const prefix='work/the-horse-and-the-harness';
 const exists=async path=>{try{await access(path);return true;}catch{return false;}};
-const routes=['','introduction','made-once','machinery','every-episode','diagram'];
+const routes=['','overview','made-once','machinery','every-episode','diagram'];
 for(const route of routes){
  const path=join(root,prefix,route,'index.html');
  if(await exists(path)){
@@ -22,4 +22,8 @@ for(const file of ['index.html','work/index.html','llms.txt','resume.json','site
   throw new Error('Unpublished draft linked from '+file);
  }
 }
+if(await exists(join(root,prefix,'introduction','index.html')))throw new Error('Legacy introduction must redirect, not duplicate the landing page.');
+const redirects=await exists(join(root,'_redirects')) ? await readFile(join(root,'_redirects'),'utf8') : '';
+if(preview && !redirects.includes('/'+prefix+'/introduction/ /'+prefix+'/ 301'))throw new Error('Missing legacy introduction redirect.');
+if(!preview && redirects.includes('/'+prefix+'/'))throw new Error('Draft redirect leaked into production.');
 console.log(preview?'Draft routes and metadata verified; public indexes omit them.':'Production output excludes unpublished draft routes and index references.');

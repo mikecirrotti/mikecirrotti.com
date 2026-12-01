@@ -13,7 +13,10 @@ The build uses Cloudflare's `CF_PAGES` and `CF_PAGES_BRANCH` environment variabl
 Cloudflare builds on `main` or any other branch exclude the drafts, even if a local preview flag
 was accidentally left set. Keep this branch separate from production.
 
-Overview: `/work/the-horse-and-the-harness/`. Chapter navigation links all six pages, with Introduction first among the children.
+Start here: `/work/the-horse-and-the-harness/` opens the approved introduction.
+Production overview: `/work/the-horse-and-the-harness/overview/`. Shared navigation links all
+six pages in reading order. The old `/introduction/` address redirects to Start here only in
+preview builds; the production build excludes that redirect along with the draft pages.
 
 The drafts are excluded from the homepage, Work index, llms.txt, résumé and sitemap. They have
 noindex metadata and omit canonical/og:url claims. The build guard checks the emitted pages and
@@ -226,3 +229,23 @@ Thirteen tests, preview and production builds pass. Sixty route/theme/viewport c
 current-page state, noindex, previous/next targets and no page overflow. Markdown comparison
 verifies the commentary byte-for-byte; rendered comparison allows the site’s existing smart
 punctuation. Phone and desktop introduction renders were visually inspected.
+
+## Introduction becomes the front door — December 1
+
+The project’s main route now renders the approved introduction, with Start here selected in
+navigation. The former overview lives at /overview/ under Production overview, with a shortened
+opening that leads into the existing booking image, process diagram and chapter links. The
+introduction Markdown is unchanged. Its opening CTA reads Explore how it’s made and leads to
+the production overview; the remaining order is cast, machinery, episode production, cloud.
+All child back links return to the introduction at the main project route.
+
+A preview-only Astro build integration emits Cloudflare 301 rules for the former /introduction/
+address (with and without trailing slash). It emits no duplicate introduction HTML. The build
+guard verifies the redirect and excludes it, as well as every draft route, from production even
+with a leftover local preview flag. Existing immutable preview deployments retain their historical
+content; the branch alias and each new deployment use the new entry point.
+
+Thirteen tests and preview/production builds pass. Sixty route/theme/viewport checks validate all
+360 project-navigation links, current-page/noindex state, previous/next order, back links and
+no overflow across five widths and both themes. The intro source remains byte-for-byte identical.
+The redirect artifact was checked; the 320px opening CTA and navigation were visually inspected.

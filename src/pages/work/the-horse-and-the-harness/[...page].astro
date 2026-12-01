@@ -10,8 +10,8 @@ import ProjectNavigation from '../../../components/ProjectNavigation.astro';
 import { harnessPreviewEnabled } from '../../../lib/harness-preview.mjs';
 
 const chapters = [
- { id: 'overview', title: 'The Horse and the Harness', label: 'Overview', detail: 'A roundtable podcast about AI, with fictional panelists and synthetic voices, produced through a pipeline I built with coding agents.' },
- { id: 'introduction', title: 'Why I built an AI roundtable', label: 'Introduction', detail: 'A short introduction to The Horse and the Harness and what building it meant to me.' },
+ { id: 'introduction', title: 'Why I built an AI roundtable', label: 'Start here', detail: 'A short introduction to The Horse and the Harness and what building it meant to me.' },
+ { id: 'overview', title: 'How The Horse and the Harness is made', label: 'Production overview', detail: 'A guide to the cast, production machinery and episode workflow behind The Horse and the Harness.' },
  { id: 'made-once', title: 'Podcast cast, voices and visual identity', label: 'Cast & design', detail: 'How I developed the characters and created the voices, artwork and sound for The Horse and the Harness.' },
  { id: 'machinery', title: 'Building a podcast production pipeline', label: 'Production pipeline', detail: 'The workflow, checks and approval points behind The Horse and the Harness, an AI roundtable podcast.' },
  { id: 'every-episode', title: 'Producing an AI roundtable episode', label: 'Episode production', detail: 'Follow Sarah, one of the fictional panelists in The Horse and the Harness, from research questions to the released episode.' },
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
  if (!harnessPreviewEnabled()) return [];
  const entries = await getCollection('harnessDraft');
  return entries.map(entry => ({
-  params: { page: entry.id === 'overview' ? undefined : entry.id },
+  params: { page: entry.id === 'introduction' ? undefined : entry.id },
   props: { entry },
  }));
 }
@@ -29,13 +29,13 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 const index = chapters.findIndex(c => c.id === entry.id);
 const chapter = chapters[index];
-const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' : id + '/');
+const href = id => '/work/the-horse-and-the-harness/' + (id === 'introduction' ? '' : id + '/');
 ---
 <BaseLayout title={chapter.title + (index === 0 ? '' : ' · The Horse and the Harness') + ' · Draft'} description={chapter.detail} noindex draftPreview>
  <main class="production wrapper">
   <div class="draft-note"><span class="draft-dot"></span> Unpublished design preview <span>Illustrations and audio shown for review</span></div>
   <header class="production-header">
-   <a class="back" href={index === 0 ? '/work/' : href('overview')}><Icon icon="arrow-left" /> {index === 0 ? 'Work' : 'The Horse and the Harness'}</a>
+   <a class="back" href={index === 0 ? '/work/' : href('introduction')}><Icon icon="arrow-left" /> {index === 0 ? 'Work' : 'The Horse and the Harness'}</a>
    <Hero title={chapter.title} align="start">
     <div class="project-details">
      <div class="project-tags"><Pill>AI</Pill><Pill>Audio</Pill><Pill>Agent workflows</Pill></div>
@@ -53,9 +53,9 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
   </div>
   <nav class="chapter-footer" aria-label="Continue reading">
    {index > 0 ? <a class="previous-page" href={href(chapters[index-1].id)}><Icon icon="arrow-left" /> Previous page</a> : <span />}
-   {index < chapters.length-1 && <div class="next-page">
+   {index < chapters.length-1 && <div class:list={['next-page', { 'landing-next': index === 0 }]}>
     <p>{chapters[index+1].title}</p>
-    <CallToAction href={href(chapters[index+1].id)}>Continue <Icon icon="arrow-right" size="1.2em" /></CallToAction>
+    <CallToAction href={href(chapters[index+1].id)}>{index === 0 ? 'Explore how it’s made' : 'Continue'} <Icon icon="arrow-right" size="1.2em" /></CallToAction>
    </div>}
   </nav>
  </main>
@@ -170,6 +170,10 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .next-page { display:grid; justify-items:end; gap:1rem; }
 .next-page p { max-width:32ch; text-align:right; font-size:var(--text-sm); }
 .production a:focus-visible { outline:2px solid var(--link-color); outline-offset:4px; }
+@media(max-width:499px) {
+ .landing-next { max-width:100%; }
+ .landing-next a { font-size:1rem; padding:.8rem 1.2rem; white-space:normal; align-items:center; }
+}
 @media(max-width:799px) {
  .production { padding-inline:1.25rem; }
  .reading-layout { grid-template-columns:minmax(0,1fr); gap:1.5rem; margin-top:1.5rem; }
