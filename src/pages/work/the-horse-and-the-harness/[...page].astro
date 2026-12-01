@@ -32,7 +32,7 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 ---
 <BaseLayout title={chapter.title + (index === 0 ? '' : ' · The Horse and the Harness') + ' · Draft'} description={chapter.detail} noindex draftPreview>
  <main class="production wrapper">
-  <div class="draft-note"><span class="draft-dot"></span> Unpublished design preview <span>Illustrations shown as composition placeholders</span></div>
+  <div class="draft-note"><span class="draft-dot"></span> Unpublished design preview <span>Illustrations and audio shown for review</span></div>
   <header class="production-header">
    <a class="back" href={index === 0 ? '/work/' : href('overview')}><Icon icon="arrow-left" /> {index === 0 ? 'Work' : 'The Horse and the Harness'}</a>
    <Hero title={chapter.title} align="start">
@@ -60,6 +60,21 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
  </main>
  <ContactCTA />
 </BaseLayout>
+<script>
+ document.addEventListener('play', (event) => {
+  const current = event.target;
+  if (!(current instanceof HTMLAudioElement) || !current.closest('.voice-auditions')) return;
+  document.querySelectorAll<HTMLAudioElement>('.voice-auditions audio').forEach(audio => {
+   if (audio !== current) audio.pause();
+  });
+ }, true);
+ document.addEventListener('toggle', (event) => {
+  const details = event.target;
+  if (details instanceof HTMLDetailsElement && !details.open && details.closest('.voice-auditions')) {
+   details.querySelectorAll('audio').forEach(audio => audio.pause());
+  }
+ }, true);
+</script>
 <style is:global>
 .production { max-width: 78rem; padding-top: 1rem; padding-bottom: 4rem; }
 .draft-note { font-size: .75rem; display:flex; gap:.65rem; align-items:center; padding:.85rem 0; border-bottom:1px solid var(--gray-800); color:var(--gray-300); }
@@ -106,6 +121,19 @@ const href = id => '/work/the-horse-and-the-harness/' + (id === 'overview' ? '' 
 .scene figcaption { padding:1.1rem 1.3rem; border-top:1px solid var(--gray-800); font-size:.82rem; line-height:1.65; }
 .scene figcaption strong { display:block; font-family:var(--font-brand); color:var(--gray-100); margin-bottom:.25rem; font-size:.95rem; }
 .scene-image > img { display:block; width:100%; height:auto; }
+.audio-exhibit { margin-block:2rem; padding:1.3rem; border:1px solid var(--gray-800); border-radius:.6rem; background:var(--gray-999_40); }
+.audio-exhibit h4 { color:var(--gray-100); font:500 1.1rem var(--font-brand); margin-bottom:.8rem; }
+.audio-exhibit p { margin-block:.9rem; font-size:.88rem; }
+.voice-take { margin-block:1.2rem; }
+.voice-take-label { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem .7rem; margin-bottom:.5rem; font-size:.8rem; }
+.voice-take-label > span:last-child { color:var(--gray-400); }
+.voice-selected { color:var(--link-color); font-size:.72rem; }
+.voice-take audio { color-scheme:light; display:block; width:100%; min-width:0; max-width:100%; }
+.theme-dark .voice-take audio { color-scheme:dark; }
+.voice-transcript { color:var(--gray-300); }
+.audio-exhibit details { margin-top:1.2rem; border-top:1px solid var(--gray-800); padding-top:1rem; }
+.audio-exhibit summary { color:var(--link-color); cursor:pointer; font-size:.88rem; }
+.audio-exhibit summary:focus-visible { outline:2px solid var(--link-color); outline-offset:4px; }
 .pause-labels { display:grid; grid-template-columns:1fr 1fr; padding:.65rem 1rem; font-size:.78rem; color:var(--gray-100); text-align:center; }
 .artifact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:1rem; }
 .artifact-sheet { grid-column:1 / -1; }

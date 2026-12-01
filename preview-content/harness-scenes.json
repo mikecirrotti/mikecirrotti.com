@@ -100,12 +100,12 @@
     "version": "v01"
   },
   "pause-resume": {
-    "src": "/assets/harness/pause-resume-v01-1056.webp",
-    "srcset": "/assets/harness/pause-resume-v01-528.webp 528w, /assets/harness/pause-resume-v01-1056.webp 1056w",
+    "src": "/assets/harness/pause-resume-v02-1056.webp",
+    "srcset": "/assets/harness/pause-resume-v02-528.webp 528w, /assets/harness/pause-resume-v02-1056.webp 1056w",
     "width": 1056,
     "height": 708,
-    "alt": "Theater metaphor in two matched views: an empty cue station is paused at night with its clipboard retained; later, the producer returns to the marked place and resumes at the same station.",
+    "alt": "Theater metaphor in two matched views: at night, the paused station\u2019s clipboard lies flat on the desk; later, the producer returns to the same retained cue sheet and resumes.",
     "status": "selected-for-preview",
-    "version": "v01"
+    "version": "v02"
   }
 }

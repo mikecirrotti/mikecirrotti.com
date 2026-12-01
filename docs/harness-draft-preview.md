@@ -177,3 +177,30 @@ Thirteen tests and preview/production builds pass. Fifty page/theme/viewport che
 image renders across five widths and both themes, including all three source assets. No scene
 placeholders, page overflow or image-loading failures were found. New scene and source-asset
 phone/desktop renders were visually inspected. Production output still excludes the drafts.
+
+## Sarah voice auditions and grounded clipboard — December 1
+
+Mike approved adding the voice comparison and flagged a floating clipboard in the paused scene.
+Five original MP3s were retrieved from private Drive and matched against the show’s recorded
+SHA-256 fingerprints. Three new web excerpts use the same words, ending after “then add a lock,”
+and run 5.86, 5.46 and 5.29 seconds. Two optional context excerpts retain Monica’s question before
+the same Sarah phrase and run 15.88 and 15.31 seconds. Known-text alignment ran locally with
+PocketSphinx; no audio was sent to an external transcription provider. Web preparation applies
+constant loudness gain and a short fade within the final pause, with pitch and pace preserved.
+Original audio stays unchanged and private. The public audio manifest contains only labels,
+paths, durations and transcripts; voice IDs and private provenance stay outside the repo.
+
+Native players sit below the voice-selection illustration, identify candidate 3 as selected,
+and include shared and context transcripts. Nothing autoplays or preloads audio. Starting one
+player pauses the others, and collapsing the optional context stops its hidden playback. Controls
+follow the site theme and fit narrow screens. The obsolete hosting note is replaced.
+
+Pause/resume v02 puts the left clipboard flat on the desk with contact shadows. The right-hand
+resumed scene is retained. This single image revision was quoted at 2 Higgsfield credits. Its
+PNG master is private in Drive, verified by fresh download and byte/SHA-256 comparison.
+
+Thirteen tests and preview/production builds pass. Twenty page/theme/viewport checks cover
+80 image renders, 50 audio-player metadata checks and ten playback-interaction checks across
+five widths and both themes. No overflow, failed media, eager audio requests or page errors.
+Phone audio controls and corrected paused clipboard were visually inspected. Production still
+excludes all unpublished routes.

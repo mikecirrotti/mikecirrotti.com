@@ -44,6 +44,15 @@ def figure(key,wide=False):
   drawing='<path d="M130 235h340m-310 0v70m280-70v70M170 135h90v75h-90zM280 155h70v55h-70zM370 115h60v95h-60z" fill="none" stroke="currentColor"/><path d="M182 155h65m-65 15h50m-50 15h60M290 175h45m-45 15h35M382 138h35m-35 15h30" stroke="currentColor"/>'
  svg=f'<svg viewBox="0 0 600 380" aria-hidden="true"><path d="M65 60v260h470V60" fill="none" stroke="currentColor" opacity=".15"/>{drawing}</svg>'
  return f'<figure class="scene {"wide" if wide else ""}" data-scene="{key}"><div class="scene-canvas"><span class="scene-number">Scene {n} / Theater production</span>{svg}<span class="scene-status">Illustration placeholder · {key}</span></div><figcaption><strong>{html.escape(title)}</strong>{html.escape(caption)}</figcaption></figure>'
+def voice_auditions():
+ audio=json.loads((root/'preview-content/harness-audio.json').read_text())
+ def player(clip,label,ident,selected=False):
+  badge='<span class="voice-selected">Selected for the show</span>' if selected else ''
+  return f'<div class="voice-take"><div class="voice-take-label"><strong id="{ident}">{label}</strong>{badge}<span>{clip["seconds"]:.1f} seconds</span></div><audio controls preload="none" aria-labelledby="{ident}" src="{html.escape(clip["src"],quote=True)}"><a href="{html.escape(clip["src"],quote=True)}">Download {label}</a></audio></div>'
+ candidates=''.join(player(c,f'Candidate {i}',f'voice-candidate-{i}',i==3) for i,c in enumerate(audio['candidates'],1))
+ context=''.join(player(c,f'Monica, then candidate {i}',f'voice-context-{i}') for i,c in zip([1,3],audio['context']))
+ transcript=html.escape(audio['transcript']);monica=html.escape(audio['monica_transcript'])
+ return '<section class="audio-exhibit voice-auditions" aria-labelledby="voice-exhibit-title"><h4 id="voice-exhibit-title">Hear Sarah’s voice candidates</h4><p>The same words in three candidates from her final design round. These voices are synthetic.</p>'+candidates+'<p class="voice-transcript"><strong>Shared transcript</strong> “'+transcript+'”</p><p>I preferred candidate 1 on its own, but chose candidate 3 after hearing her beside Monica: “more distinct from Monica and still good.”</p><details><summary>Hear the finalists after Monica</summary><p>Monica’s question, then the same Sarah excerpt. The comparison makes the contrast between their voices audible.</p>'+context+'<p class="voice-transcript"><strong>Monica</strong> “'+monica+'”</p><p class="voice-transcript"><strong>Sarah</strong> “'+transcript+'”</p></details></section>'
 def sarah_assets():
  items=[('sheet','The preserved supplied sheet','sarah-supplied-sheet',1056,597,'Sarah’s original character sheet: the left close-up cuts off the crown of her hair, while the full-body view includes her complete head and shoes.'),('repair','The approved crown repair','sarah-crown-repaired',528,528,'Sarah’s approved square portrait with the reconstructed crown and space above her hair.'),('selected','The selected show headshot','sarah-selected-headshot',528,528,'Sarah’s selected circular headshot with a white background and a violet AI badge.')]
  cards=''
@@ -71,6 +80,8 @@ for slug,name,first in files:
  if slug=='made-once':
   s=after_opening_paragraph(s,'## Casting','casting-booking')
   s=after_opening_paragraph(s,'### The voices','voice-selection')
+  s=s.replace(figure('voice-selection'),figure('voice-selection')+'\n\n'+voice_auditions(),1)
+  s=s.replace('The preserved comparison clips need separate hosting before they can be played here.','Compare the candidate excerpts above, or hear the finalists after Monica.')
   s=s.replace('> **Exhibit 2 · Sarah',sarah_assets()+'\n\n> **Exhibit 2 · Sarah',1)
   s=s.replace('> Display pair: the complete supplied sheet (1536 × 869), then the crown-repaired portrait. The full-body view has her complete head; the close-up is the view that needed repair.', '> The supplied sheet is 1536 × 869. Its full-body view has her complete head; the close-up is the view that needed repair.')
  if slug=='machinery':

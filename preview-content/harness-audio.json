@@ -1,0 +1,28 @@
+{
+  "transcript": "Here's the test I'd want. Take an unprotected agent as the baseline, then add a lock\u2026",
+  "monica_transcript": "\u2026whether people understand the protections or just click past them. Sarah, what evidence would show that a locked boundary protects us better than another instruction to behave?",
+  "candidates": [
+    {
+      "src": "/assets/harness/audio/sarah-candidate-1.mp3",
+      "seconds": 5.86
+    },
+    {
+      "src": "/assets/harness/audio/sarah-candidate-2.mp3",
+      "seconds": 5.46
+    },
+    {
+      "src": "/assets/harness/audio/sarah-candidate-3.mp3",
+      "seconds": 5.29
+    }
+  ],
+  "context": [
+    {
+      "src": "/assets/harness/audio/monica-then-sarah-1.mp3",
+      "seconds": 15.88
+    },
+    {
+      "src": "/assets/harness/audio/monica-then-sarah-3.mp3",
+      "seconds": 15.31
+    }
+  ]
+}
