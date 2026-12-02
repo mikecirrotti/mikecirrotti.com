@@ -59,6 +59,9 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
+.content :global(.studio-invitation) {border:2px solid var(--accent-regular);border-radius:.6rem;padding:1.5rem;background:var(--gray-999_40);}
+.content :global(.studio-invitation h2) {margin-top:0;}
+.content :global(.studio-invitation a) {font-weight:700;}
 	header {
 		padding-bottom: 2.5rem;
 		border-bottom: 1px solid var(--gray-800);
