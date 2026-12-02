@@ -1,5 +1,8 @@
 # Horse and Harness draft preview
 
+For the current state and next-session instructions, start with
+[the session handoff](harness-draft-handoff.md). The dated sections below retain the build history.
+
 The six draft pages use the real site shell, shared chapter navigation, theater illustrations,
 original project assets and voice auditions.
 Their text is published as review snapshots in `preview-content/harness/`, with the owner's
