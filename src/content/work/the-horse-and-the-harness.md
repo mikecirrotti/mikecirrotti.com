@@ -25,7 +25,7 @@ These pages follow that process through the characters, the machinery and the pr
 
 I developed the cast and built the production pipeline with coding agents. LangGraph organizes the steps, OpenRouter handles model calls, ElevenLabs supplies the designed voices, and YouTube hosts the finished episodes. Character cards, accumulated memory, research and director cues shape each panelist’s contributions. Code checks specific requirements; I review the research, script, sound, picture and listing before release.
 
-By episode four, I could take an episode through production while commuting on a train, using an iPhone. The code, media transfers and upload ran in a configured cloud environment. Working with coding agents made a project I wanted to attempt manageable alongside the rest of my life.
+By episode four, I could take an episode through production while commuting on a train, using an iPhone. The code, media transfers and upload ran in a configured cloud environment in Codex. Working with coding agents made a project I wanted to attempt manageable alongside the rest of my life.
 
 I worked in theater production in high school and college, building sets and working on lighting. Developing the characters and reviewing their performances brought back some of the creative pleasure of preparing a show for an audience.
 
