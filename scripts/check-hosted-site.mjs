@@ -42,6 +42,7 @@ async function request(base, path, method = 'GET') {
 
 function checkHeaders(response, path) {
   const headers = response.headers;
+  if (headers.get('strict-transport-security') !== 'max-age=31536000') throw new Error(`${path}: HTTPS persistence policy is missing.`);
   const policy = headers.get('content-security-policy') ?? '';
   for (const directive of ["frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'"]) {
     if (!policy.includes(directive)) throw new Error(`${path}: missing content-policy restriction.`);
