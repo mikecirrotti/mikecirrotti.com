@@ -42,6 +42,7 @@ async function request(base, path, method = 'GET') {
 
 function checkHeaders(response, path) {
   const headers = response.headers;
+  if (headers.get('strict-transport-security') !== 'max-age=31536000') throw new Error(`${path}: HTTPS persistence policy is missing.`);
   const policy = headers.get('content-security-policy') ?? '';
   for (const directive of ["frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'"]) {
     if (!policy.includes(directive)) throw new Error(`${path}: missing content-policy restriction.`);
@@ -86,7 +87,7 @@ try {
     }
     console.log(`Verified 404, error-page content, and security headers: ${path}`);
   }
-  for (const path of ['/', '/about/', '/work/', '/work/the-harness/']) {
+  for (const path of ['/', '/about/', '/work/', '/work/the-harness/', '/work/the-horse-and-the-harness/']) {
     const response = await request(base, path);
     if (response.status !== 200) { await response.body?.cancel(); throw new Error(`${path}: expected HTTP 200; received ${response.status}.`); }
     const policy = checkHeaders(response, path);
