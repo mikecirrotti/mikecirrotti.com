@@ -1,0 +1,19 @@
+---
+import CallToAction from './CallToAction.astro';
+import Icon from './Icon.astro';
+---
+<aside class="studio-invitation" aria-labelledby="studio-invitation-title">
+ <h2 id="studio-invitation-title">Watch and explore in the Learning Studio</h2>
+ <p>The episodes and the complete illustrated guide to making the show live on Register Fluency.</p>
+ <div class="studio-actions"><CallToAction href="https://registerfluency.com/learning-studio/the-horse-and-the-harness/">Explore the Learning Studio <Icon icon="arrow-right" size="1.2em" /></CallToAction></div>
+ <a class="episodes-link" href="https://registerfluency.com/learning-studio/the-horse-and-the-harness/episodes/">Watch the episodes <Icon icon="arrow-right" size="1em" /></a>
+</aside>
+<style>
+ .studio-invitation {border:1px solid var(--accent-regular);border-radius:1.5rem;padding:clamp(1.25rem,4vw,2rem);background:var(--gray-999_40);display:grid;gap:1.25rem;}
+ h2 {font:500 clamp(1.5rem,4vw,2rem)/1.25 var(--font-brand);color:var(--gray-0);}
+ p {line-height:1.7;}
+ .studio-actions {display:flex;}
+ .studio-actions :global(a) {white-space:normal;align-items:center;min-height:44px;font-size:var(--text-md);padding:1rem 1.25rem;}
+ .episodes-link {display:inline-flex;gap:.5rem;align-items:center;min-height:44px;width:fit-content;text-underline-offset:.25em;}
+ :is(a,:global(a)):focus-visible {outline:2px solid var(--link-color);outline-offset:4px;}
+</style>

@@ -10,16 +10,15 @@ tags:
   - Agent workflows
 ---
 
-# The Horse and the Harness
 *A roundtable podcast about AI, with fictional panelists and synthetic voices.*
 
-<div class="studio-invitation"><h2>Watch and explore in the Learning Studio</h2><p>The episodes and the complete illustrated guide to making the show live on Register Fluency.</p><p><a href="https://registerfluency.com/learning-studio/the-horse-and-the-harness/">Explore The Horse and the Harness →</a></p><p><a href="https://registerfluency.com/learning-studio/the-horse-and-the-harness/episodes/">Watch the episodes →</a></p></div>
+
 
 The Horse and the Harness is a roundtable podcast about AI, featuring fictional panelists with synthetic voices. Each panelist has a character, a research perspective and a different AI model behind its contributions. I developed the cast and built the production pipeline with coding agents, bringing together research, script writing, voice generation, editing and publishing.
 
 The project explores how character design, accumulated memory, research and production rules shape an AI-generated discussion. Models generate responses within that structure. Code coordinates the process and checks specific requirements, while I develop the characters, guide revisions and decide what is ready to proceed.
 
-These pages follow that process through the characters, the machinery and the production of an episode. They include original materials, working examples, decisions and mistakes. Theater production provides a visual thread through the explanation, connecting the preparation behind the scenes to the finished show.
+The Learning Studio follows that process through the characters, the machinery and the production of an episode. They include original materials, working examples, decisions and mistakes. Theater production provides a visual thread through the explanation, connecting the preparation behind the scenes to the finished show.
 
 ## Building the show
 

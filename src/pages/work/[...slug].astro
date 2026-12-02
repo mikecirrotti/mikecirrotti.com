@@ -1,6 +1,8 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 
+import StudioInvitation from '../../components/StudioInvitation.astro';
+import ProjectBackLink from '../../components/ProjectBackLink.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import HarnessProject from '../../components/HarnessProject.astro';
 import Hero from '../../components/Hero.astro';
@@ -33,7 +35,7 @@ const { Content } = await render(entry);
 		<div class="stack gap-15">
 			<header>
 				<div class="wrapper stack gap-2">
-					<a class="back-link" href="/work/"><Icon icon="arrow-left" /> Work</a>
+					{entry.id === 'the-horse-and-the-harness' ? <ProjectBackLink /> : <a class="back-link" href="/work/"><Icon icon="arrow-left" /> Work</a>}
 					<Hero title={entry.data.title} align="start">
 						<div class="details">
 							<div class="tags">
@@ -46,7 +48,8 @@ const { Content } = await render(entry);
 			</header>
 			<main class="wrapper">
 				<div class="stack gap-10 content">
-					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
+					{entry.id === 'the-horse-and-the-harness' && <StudioInvitation />}
+					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} width={entry.id === 'the-horse-and-the-harness' ? 1408 : undefined} height={entry.id === 'the-horse-and-the-harness' ? 786 : undefined} />}
 					<div class="content">
 						<Content />
 					</div>
@@ -59,9 +62,6 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
-.content :global(.studio-invitation) {border:2px solid var(--accent-regular);border-radius:.6rem;padding:1.5rem;background:var(--gray-999_40);}
-.content :global(.studio-invitation h2) {margin-top:0;}
-.content :global(.studio-invitation a) {font-weight:700;}
 	header {
 		padding-bottom: 2.5rem;
 		border-bottom: 1px solid var(--gray-800);

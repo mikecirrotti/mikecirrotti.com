@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+---
+<a href="/work/"><Icon icon="arrow-left" size="1.1em" /> Work</a>
+<style>
+ a {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;width:fit-content;padding:.65rem 1rem;border:1px solid var(--gray-700);border-radius:999rem;background:var(--gray-999_40);color:var(--link-color);text-decoration:none;font:500 var(--text-md)/1.4 var(--font-brand);}
+ a:hover {border-color:var(--link-color);}
+ a:focus-visible {outline:2px solid var(--link-color);outline-offset:4px;}
+</style>
